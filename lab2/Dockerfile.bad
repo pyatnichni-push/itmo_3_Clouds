@@ -1,0 +1,9 @@
+FROM python:latest
+
+WORKDIR /app
+
+COPY . .
+
+RUN pip install flask psycopg2-binary==2.9.12
+
+CMD ["python", "app.py"]
