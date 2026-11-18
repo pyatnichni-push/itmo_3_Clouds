@@ -137,4 +137,4 @@ http {
 ----------
 
 *Бонус для хорошего настроения при проверке лабы:*
-![Улыбнитесь](screenshots/ulibnites.png)
+![Улыбнитесь](screenshots/ulibnites'.png)
