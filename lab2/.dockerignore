@@ -1,0 +1,10 @@
+.venv
+.git
+.idea
+__pycache__
+screenshots
+screenshots0
+screenshots2
+*.md
+*.sh
+*.conf
