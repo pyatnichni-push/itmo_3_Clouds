@@ -57,14 +57,14 @@ jobs:
           context: .
           load: true
           push: false
-          tags: ghcr.io/${{ github.repository_owner }}/notes-app:latest
+          tags: notes-app:ci
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
       - name: Run Trivy vulnerability scanner
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@0.24.0
         with:
-          image-ref: ghcr.io/${{ github.repository_owner }}/notes-app:latest
+          image-ref: notes-app:ci
           format: 'table'
           exit-code: '1'
           ignore-unfixed: true
@@ -80,7 +80,7 @@ jobs:
 
   deploy-and-verify:
     needs: build-and-scan
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -90,6 +90,6 @@ jobs:
 
       - name: Wait for services and verify API
         run: |
-          sleep 10
-          curl -f -X POST http://localhost:8085/api/notes -H "Content-Type: application/json" -d '{"text":"CI/CD test note"}'
-          curl -f http://localhost:8085/api/notes
+          Start-Sleep -Seconds 10
+          curl.exe -f -X POST http://localhost:8085/api/notes -H "Content-Type: application/json" -d '{\"text\":\"CI/CD test note\"}'
+          curl.exe -f http://localhost:8085/api/notes
