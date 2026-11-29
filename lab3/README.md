@@ -60,3 +60,8 @@
 
 ![Зелёный пайплайн целиком](screenshots3/3_ci_green_full.png)
 ![Проверка живого API при деплое](screenshots3/4_deploy_curl_ok.png)
+
+---
+
+Вот ещё жираф на последок .;)
+![Хихик](screenshots3/giraffe.png)
