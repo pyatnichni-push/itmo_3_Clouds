@@ -92,8 +92,9 @@ jobs:
         run: |
           Start-Sleep -Seconds 15
           docker compose ps
-          Invoke-RestMethod -Uri "http://127.0.0" -Method Post -ContentType "application/json" -Body '{"text":"CI/CD test note"}'
-          Invoke-RestMethod -Uri "http://127.0.0" -Method Get
+          Invoke-RestMethod -Uri "http://localhost:5000/api/notes" -Method Post -ContentType "application/json" -Body '{"text":"CI/CD test note"}'
+          Invoke-RestMethod -Uri "http://localhost:5000/api/notes" -Method Get
+      
       
       
       
