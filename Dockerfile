@@ -1,12 +1,12 @@
 # Этап 1: Сборка зависимостей (Builder)
-FROM python:3.9-slim AS builder
+FROM python:3.13-slim AS builder
 
 WORKDIR /app
 COPY requirements.txt .
 RUN pip install --user --no-cache-dir -r requirements.txt
 
 # Этап 2: Финальный легкий образ
-FROM python:3.9-slim
+FROM python:3.13-slim
 
 WORKDIR /app
 
