@@ -11,10 +11,10 @@ jobs:
 
       - name: Install and run
         run: |
-          pip install -r requirements.txt
-          pytest
+          pip install -r lab3/requirements.txt
+          PYTHONPATH=lab3 pytest lab3/test_app.py
 
       - name: Hardcoded login and build
         run: |
           echo "SUPER_SECRET_PASSWORD_12345"
-          docker build -t notes-app:latest .
+          docker build -t notes-app:latest ./lab3
