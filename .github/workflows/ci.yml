@@ -90,7 +90,9 @@ jobs:
 
       - name: Wait for services and verify API
         run: |
-          Start-Sleep -Seconds 10
-          Invoke-RestMethod -Uri "http://127.0.0" -Method Post -ContentType "application/json" -Body '{"text":"CI/CD test note"}'
-          Invoke-RestMethod -Uri "http://127.0.0" -Method Get
+          Start-Sleep -Seconds 25
+          docker compose ps
+          Invoke-RestMethod -Uri "http://localhost:8085/api/notes" -Method Post -ContentType "application/json" -Body '{"text":"CI/CD test note"}'
+          Invoke-RestMethod -Uri "http://localhost:8085/api/notes" -Method Get
+      
       
