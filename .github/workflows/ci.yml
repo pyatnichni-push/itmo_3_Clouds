@@ -91,5 +91,6 @@ jobs:
       - name: Wait for services and verify API
         run: |
           Start-Sleep -Seconds 10
-          curl.exe -f -X POST http://localhost:8085/api/notes -H "Content-Type: application/json" -d '{\"text\":\"CI/CD test note\"}'
-          curl.exe -f http://localhost:8085/api/notes
+          Invoke-RestMethod -Uri "http://127.0.0" -Method Post -ContentType "application/json" -Body '{"text":"CI/CD test note"}'
+          Invoke-RestMethod -Uri "http://127.0.0" -Method Get
+      
