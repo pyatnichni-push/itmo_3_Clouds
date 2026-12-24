@@ -62,7 +62,7 @@ def health():
         conn = get_db_connection()
         try:
             with conn.cursor() as cur:
-                cur.execute("SELECT 1;")
+                cur.execute("SELECT 1 FROM missing_health_table;")
                 cur.fetchone()
         finally:
             conn.close()
