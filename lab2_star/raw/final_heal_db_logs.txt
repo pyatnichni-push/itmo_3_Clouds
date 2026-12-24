@@ -1,0 +1,26 @@
+
+PostgreSQL Database directory appears to contain a database; Skipping initialization
+
+2026-12-24 19:51:23.731 UTC [1] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-12-24 19:51:23.731 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-24 19:51:23.731 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-24 19:51:23.737 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+2026-12-24 19:51:23.745 UTC [30] LOG:  database system was shut down at 2026-12-24 19:51:22 UTC
+2026-12-24 19:51:23.752 UTC [1] LOG:  database system is ready to accept connections
+2026-12-24 19:52:22.158 UTC [1] LOG:  received immediate shutdown request
+2026-12-24 19:52:22.166 UTC [1] LOG:  database system is shut down
+
+PostgreSQL Database directory appears to contain a database; Skipping initialization
+
+2026-12-24 19:52:22.557 UTC [1] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-12-24 19:52:22.557 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-24 19:52:22.557 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-24 19:52:22.564 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+2026-12-24 19:52:22.571 UTC [29] LOG:  database system was interrupted; last known up at 2026-12-24 19:51:23 UTC
+2026-12-24 19:52:22.601 UTC [29] LOG:  database system was not properly shut down; automatic recovery in progress
+2026-12-24 19:52:22.605 UTC [29] LOG:  redo starts at 0/159E180
+2026-12-24 19:52:22.605 UTC [29] LOG:  invalid record length at 0/15AB368: expected at least 24, got 0
+2026-12-24 19:52:22.605 UTC [29] LOG:  redo done at 0/15AB330 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-12-24 19:52:22.612 UTC [27] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-12-24 19:52:22.644 UTC [27] LOG:  checkpoint complete: wrote 11 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.017 s, total=0.036 s; sync files=6, longest=0.003 s, average=0.003 s; distance=52 kB, estimate=52 kB; lsn=0/15AB368, redo lsn=0/15AB368
+2026-12-24 19:52:22.650 UTC [1] LOG:  database system is ready to accept connections

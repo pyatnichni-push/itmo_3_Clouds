@@ -1,0 +1,344 @@
+ Image postgres:16-alpine Pulling 
+ Image nginx:alpine Pulling 
+ 881fc932939e Already exists 0B
+ 430378e043df Pulling fs layer 0B
+ a9c6fa43bf1a Pulling fs layer 0B
+ f4ebd0cf1851 Pulling fs layer 0B
+ d72716520005 Pulling fs layer 0B
+ efd59dbee6cb Pulling fs layer 0B
+ 1dbf173d44d8 Pulling fs layer 0B
+ 2059805b74b5 Pulling fs layer 0B
+ efd59dbee6cb Waiting 0B
+ 1dbf173d44d8 Waiting 0B
+ 2059805b74b5 Waiting 0B
+ d72716520005 Waiting 0B
+ da0a1c98e295 Pulling fs layer 0B
+ 5cc3e427388f Pulling fs layer 0B
+ a2b870166818 Pulling fs layer 0B
+ 365c3ede7f06 Pulling fs layer 0B
+ eb01f9050cf3 Pulling fs layer 0B
+ f13777ce9bf7 Pulling fs layer 0B
+ 13b47050507d Pulling fs layer 0B
+ 59224c287858 Pulling fs layer 0B
+ da0a1c98e295 Waiting 0B
+ 5cc3e427388f Waiting 0B
+ a2b870166818 Waiting 0B
+ a748ab29c343 Pulling fs layer 0B
+ 365c3ede7f06 Waiting 0B
+ eb01f9050cf3 Waiting 0B
+ f13777ce9bf7 Waiting 0B
+ 0b8a90c2df3c Pulling fs layer 0B
+ 13b47050507d Waiting 0B
+ a748ab29c343 Waiting 0B
+ 59224c287858 Waiting 0B
+ 0b8a90c2df3c Waiting 0B
+ a9c6fa43bf1a Downloading 629B
+ a9c6fa43bf1a Verifying Checksum 0B
+ a9c6fa43bf1a Download complete 0B
+ f4ebd0cf1851 Downloading 964B
+ f4ebd0cf1851 Verifying Checksum 0B
+ f4ebd0cf1851 Download complete 0B
+ 430378e043df Downloading 48.55kB
+ d72716520005 Downloading 405B
+ d72716520005 Verifying Checksum 0B
+ d72716520005 Download complete 0B
+ 430378e043df Downloading 196kB
+ 430378e043df Downloading 638.4kB
+ efd59dbee6cb Downloading 1.211kB
+ efd59dbee6cb Download complete 0B
+ 430378e043df Downloading 1.523MB
+ 1dbf173d44d8 Downloading 1.398kB
+ 1dbf173d44d8 Download complete 0B
+ 430378e043df Downloading 3.342MB
+ 430378e043df Downloading 4.422MB
+ 430378e043df Verifying Checksum 0B
+ 430378e043df Download complete 0B
+ 430378e043df Extracting 65.54kB
+ 430378e043df Extracting 4.422MB
+ 430378e043df Pull complete 0B
+ a9c6fa43bf1a Extracting 629B
+ a9c6fa43bf1a Extracting 629B
+ a9c6fa43bf1a Pull complete 0B
+ f4ebd0cf1851 Extracting 964B
+ f4ebd0cf1851 Extracting 964B
+ f4ebd0cf1851 Pull complete 0B
+ d72716520005 Extracting 405B
+ d72716520005 Extracting 405B
+ d72716520005 Pull complete 0B
+ efd59dbee6cb Extracting 1.211kB
+ efd59dbee6cb Extracting 1.211kB
+ da0a1c98e295 Downloading 48.55kB
+ efd59dbee6cb Pull complete 0B
+ 1dbf173d44d8 Extracting 1.398kB
+ 1dbf173d44d8 Extracting 1.398kB
+ 1dbf173d44d8 Pull complete 0B
+ da0a1c98e295 Downloading 196kB
+ da0a1c98e295 Downloading 589.2kB
+ 2059805b74b5 Downloading 212.4kB
+ da0a1c98e295 Downloading 1.572MB
+ 2059805b74b5 Downloading 638.4kB
+ 5cc3e427388f Downloading 1.001kB
+ 5cc3e427388f Verifying Checksum 0B
+ 5cc3e427388f Download complete 0B
+ da0a1c98e295 Downloading 3.391MB
+ 2059805b74b5 Downloading 1.49MB
+ 2059805b74b5 Downloading 4.898MB
+ 2059805b74b5 Downloading 6.389MB
+ 2059805b74b5 Downloading 8.519MB
+ 2059805b74b5 Downloading 12.57MB
+ 2059805b74b5 Downloading 14.7MB
+ 2059805b74b5 Downloading 15.55MB
+ da0a1c98e295 Downloading 3.44MB
+ 2059805b74b5 Downloading 19.59MB
+ 2059805b74b5 Verifying Checksum 0B
+ 2059805b74b5 Download complete 0B
+ 2059805b74b5 Extracting 229.4kB
+ 2059805b74b5 Extracting 5.505MB
+ 2059805b74b5 Extracting 11.24MB
+ a2b870166818 Downloading 15.78kB
+ 2059805b74b5 Extracting 16.97MB
+ da0a1c98e295 Downloading 3.489MB
+ a2b870166818 Downloading 81.32kB
+ 2059805b74b5 Extracting 20.51MB
+ 2059805b74b5 Pull complete 0B
+ a2b870166818 Downloading 277.9kB
+ da0a1c98e295 Downloading 3.538MB
+ Image nginx:alpine Pulled 
+ a2b870166818 Verifying Checksum 0B
+ a2b870166818 Download complete 0B
+ 365c3ede7f06 Downloading 170B
+ 365c3ede7f06 Verifying Checksum 0B
+ 365c3ede7f06 Download complete 0B
+ da0a1c98e295 Downloading 3.637MB
+ da0a1c98e295 Downloading 3.735MB
+ eb01f9050cf3 Downloading 116B
+ eb01f9050cf3 Verifying Checksum 0B
+ eb01f9050cf3 Download complete 0B
+ da0a1c98e295 Downloading 3.833MB
+ da0a1c98e295 Downloading 3.874MB
+ da0a1c98e295 Verifying Checksum 0B
+ da0a1c98e295 Download complete 0B
+ da0a1c98e295 Extracting 65.54kB
+ da0a1c98e295 Extracting 3.211MB
+ da0a1c98e295 Extracting 3.874MB
+ da0a1c98e295 Pull complete 0B
+ 5cc3e427388f Extracting 1.001kB
+ 5cc3e427388f Extracting 1.001kB
+ 5cc3e427388f Pull complete 0B
+ a2b870166818 Extracting 32.77kB
+ a2b870166818 Extracting 901.1kB
+ a2b870166818 Extracting 901.1kB
+ 13b47050507d Downloading 3.497kB
+ 13b47050507d Downloading 9.675kB
+ 13b47050507d Download complete 0B
+ a2b870166818 Pull complete 0B
+ 365c3ede7f06 Extracting 170B
+ 365c3ede7f06 Extracting 170B
+ 59224c287858 Downloading 169B
+ 59224c287858 Verifying Checksum 0B
+ 59224c287858 Download complete 0B
+ 365c3ede7f06 Pull complete 0B
+ eb01f9050cf3 Extracting 116B
+ eb01f9050cf3 Extracting 116B
+ f13777ce9bf7 Downloading 531.2kB
+ eb01f9050cf3 Pull complete 0B
+ f13777ce9bf7 Downloading 1.6MB
+ f13777ce9bf7 Downloading 4.264MB
+ a748ab29c343 Downloading 3.497kB
+ a748ab29c343 Downloading 6.175kB
+ a748ab29c343 Verifying Checksum 0B
+ a748ab29c343 Download complete 0B
+ 0b8a90c2df3c Downloading 185B
+ 0b8a90c2df3c Download complete 0B
+ f13777ce9bf7 Downloading 5.854MB
+ f13777ce9bf7 Downloading 9.067MB
+ f13777ce9bf7 Downloading 12.81MB
+ f13777ce9bf7 Downloading 14.94MB
+ f13777ce9bf7 Downloading 18.67MB
+ f13777ce9bf7 Downloading 19.73MB
+ f13777ce9bf7 Downloading 23.45MB
+ f13777ce9bf7 Downloading 25.57MB
+ f13777ce9bf7 Downloading 27.17MB
+ f13777ce9bf7 Downloading 29.29MB
+ f13777ce9bf7 Downloading 30.9MB
+ f13777ce9bf7 Downloading 33.03MB
+ f13777ce9bf7 Downloading 35.16MB
+ f13777ce9bf7 Downloading 37.3MB
+ f13777ce9bf7 Downloading 39.94MB
+ f13777ce9bf7 Downloading 42.06MB
+ f13777ce9bf7 Downloading 44.19MB
+ f13777ce9bf7 Downloading 46.83MB
+ f13777ce9bf7 Downloading 49.5MB
+ f13777ce9bf7 Downloading 52.18MB
+ f13777ce9bf7 Downloading 53.77MB
+ f13777ce9bf7 Downloading 58.06MB
+ f13777ce9bf7 Downloading 60.72MB
+ f13777ce9bf7 Downloading 63.37MB
+ f13777ce9bf7 Downloading 68.16MB
+ f13777ce9bf7 Downloading 71.35MB
+ f13777ce9bf7 Downloading 74.01MB
+ f13777ce9bf7 Downloading 77.73MB
+ f13777ce9bf7 Downloading 80.39MB
+ f13777ce9bf7 Downloading 80.93MB
+ f13777ce9bf7 Downloading 83.05MB
+ f13777ce9bf7 Downloading 86.77MB
+ f13777ce9bf7 Downloading 89.96MB
+ f13777ce9bf7 Downloading 93.14MB
+ f13777ce9bf7 Downloading 96.87MB
+ f13777ce9bf7 Downloading 99.52MB
+ f13777ce9bf7 Downloading 102.2MB
+ f13777ce9bf7 Downloading 105.9MB
+ f13777ce9bf7 Downloading 108.6MB
+ f13777ce9bf7 Downloading 111.2MB
+ f13777ce9bf7 Downloading 113.9MB
+ f13777ce9bf7 Verifying Checksum 0B
+ f13777ce9bf7 Download complete 0B
+ f13777ce9bf7 Extracting 557.1kB
+ f13777ce9bf7 Extracting 5.014MB
+ f13777ce9bf7 Extracting 15.04MB
+ f13777ce9bf7 Extracting 24.51MB
+ f13777ce9bf7 Extracting 32.87MB
+ f13777ce9bf7 Extracting 40.67MB
+ f13777ce9bf7 Extracting 49.02MB
+ f13777ce9bf7 Extracting 56.82MB
+ f13777ce9bf7 Extracting 59.05MB
+ f13777ce9bf7 Extracting 62.39MB
+ f13777ce9bf7 Extracting 67.4MB
+ f13777ce9bf7 Extracting 74.09MB
+ f13777ce9bf7 Extracting 81.33MB
+ f13777ce9bf7 Extracting 84.12MB
+ f13777ce9bf7 Extracting 85.23MB
+ f13777ce9bf7 Extracting 88.01MB
+ f13777ce9bf7 Extracting 93.03MB
+ f13777ce9bf7 Extracting 98.6MB
+ f13777ce9bf7 Extracting 100.8MB
+ f13777ce9bf7 Extracting 109.7MB
+ f13777ce9bf7 Extracting 114.2MB
+ f13777ce9bf7 Pull complete 0B
+ 13b47050507d Extracting 9.675kB
+ 13b47050507d Extracting 9.675kB
+ 13b47050507d Pull complete 0B
+ 59224c287858 Extracting 169B
+ 59224c287858 Extracting 169B
+ 59224c287858 Pull complete 0B
+ a748ab29c343 Extracting 6.175kB
+ a748ab29c343 Extracting 6.175kB
+ a748ab29c343 Pull complete 0B
+ 0b8a90c2df3c Extracting 185B
+ 0b8a90c2df3c Extracting 185B
+ 0b8a90c2df3c Pull complete 0B
+ Image postgres:16-alpine Pulled 
+ Image lab2_star-backend Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 572B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile:
+#2 transferring dockerfile: 1.13kB done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/python:3.13-slim
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 124B done
+#4 DONE 0.1s
+
+#5 [builder 1/4] FROM docker.io/library/python:3.13-slim
+#5 CACHED
+
+#6 [internal] load build context
+#6 transferring context: 4.29kB done
+#6 DONE 0.1s
+
+#7 [builder 2/4] WORKDIR /app
+#7 DONE 0.7s
+
+#8 [builder 3/4] COPY requirements.txt .
+#8 DONE 0.2s
+
+#9 [stage-1 3/5] RUN useradd -m appuser
+#9 DONE 0.5s
+
+#10 [builder 4/4] RUN pip install --user --no-cache-dir -r requirements.txt
+#10 2.727 Collecting flask (from -r requirements.txt (line 1))
+#10 3.095   Downloading flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
+#10 3.387 Collecting psycopg2-binary==2.9.12 (from -r requirements.txt (line 2))
+#10 3.468   Downloading psycopg2_binary-2.9.12-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)
+#10 3.564 Collecting blinker>=1.9.0 (from flask->-r requirements.txt (line 1))
+#10 3.653   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+#10 3.777 Collecting click>=8.1.3 (from flask->-r requirements.txt (line 1))
+#10 3.873   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#10 3.966 Collecting itsdangerous>=2.2.0 (from flask->-r requirements.txt (line 1))
+#10 4.067   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+#10 4.189 Collecting jinja2>=3.1.2 (from flask->-r requirements.txt (line 1))
+#10 4.392   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#10 4.609 Collecting markupsafe>=2.1.1 (from flask->-r requirements.txt (line 1))
+#10 4.714   Downloading markupsafe-3.0.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+#10 4.852 Collecting werkzeug>=3.1.0 (from flask->-r requirements.txt (line 1))
+#10 4.959   Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+#10 5.067 Downloading psycopg2_binary-2.9.12-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.3 MB)
+#10 12.82    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.3/4.3 MB 540.2 kB/s  0:00:07
+#10 12.93 Downloading flask-3.1.3-py3-none-any.whl (103 kB)
+#10 13.23 Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+#10 13.40 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#10 13.73 Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+#10 13.93 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#10 14.40 Downloading markupsafe-3.0.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (23 kB)
+#10 14.57 Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+#10 15.16 Installing collected packages: psycopg2-binary, markupsafe, itsdangerous, click, blinker, werkzeug, jinja2, flask
+#10 15.66   WARNING: The script flask is installed in '/root/.local/bin' which is not on PATH.
+#10 15.66   Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+#10 15.67 
+#10 15.67 Successfully installed blinker-1.9.0 click-8.5.1 flask-3.1.3 itsdangerous-2.2.0 jinja2-3.1.6 markupsafe-3.0.4 psycopg2-binary-2.9.12 werkzeug-3.1.9
+#10 15.67 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#10 15.67 
+#10 15.67 [notice] A new release of pip is available: 26.2.1 -> 26.3.1
+#10 15.67 [notice] To update, run: pip install --upgrade pip
+#10 DONE 16.0s
+
+#11 [stage-1 4/5] COPY --from=builder /root/.local /home/appuser/.local
+#11 DONE 0.2s
+
+#12 [stage-1 5/5] COPY app.py .
+#12 DONE 0.1s
+
+#13 exporting to image
+#13 exporting layers
+#13 exporting layers 0.2s done
+#13 writing image sha256:56f03fdd126bf987b6a6246b21170219673e931fce5e24d75dae03f311729be1 done
+#13 naming to docker.io/library/lab2_star-backend done
+#13 DONE 0.3s
+
+#14 resolving provenance for metadata file
+#14 DONE 0.0s
+ Image lab2_star-backend Built 
+ Network lab2_star_frontend_net Creating 
+ Network lab2_star_frontend_net Created 
+ Network lab2_star_backend_net Creating 
+ Network lab2_star_backend_net Created 
+ Volume lab2_star_pgdata Creating 
+ Volume lab2_star_pgdata Created 
+ Container lab2_star-db-1 Creating 
+ Container lab2_star-db-1 Created 
+ Container lab2_star-backend-1 Creating 
+ Container lab2_star-backend-1 Created 
+ Container lab2_star-frontend-1 Creating 
+ Container lab2_star-frontend-1 Created 
+ Container lab2_star-db-1 Starting 
+ Container lab2_star-db-1 Started 
+ Container lab2_star-db-1 Waiting 
+ Container lab2_star-db-1 Healthy 
+ Container lab2_star-backend-1 Starting 
+ Container lab2_star-backend-1 Started 
+ Container lab2_star-backend-1 Waiting 
+ Container lab2_star-backend-1 Healthy 
+ Container lab2_star-frontend-1 Starting 
+ Container lab2_star-frontend-1 Started 
+ Container lab2_star-frontend-1 Waiting 
+ Container lab2_star-db-1 Waiting 
+ Container lab2_star-backend-1 Waiting 
+ Container lab2_star-backend-1 Healthy 
+ Container lab2_star-db-1 Healthy 
+ Container lab2_star-frontend-1 Healthy 

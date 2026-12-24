@@ -1,0 +1,3 @@
+/lab2_star-db-1 Status=running Health=healthy RestartCount=0 OOMKilled=false NanoCpus=4000000000 Memory=268435456 MemorySwap=268435456
+/lab2_star-backend-1 Status=running Health=healthy RestartCount=0 OOMKilled=false NanoCpus=4000000000 Memory=134217728 MemorySwap=134217728
+/lab2_star-frontend-1 Status=running Health=healthy RestartCount=0 OOMKilled=false NanoCpus=500000000 Memory=67108864 MemorySwap=67108864

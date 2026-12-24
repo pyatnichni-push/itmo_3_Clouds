@@ -1,0 +1,17 @@
+1798141558 oom
+1798141558 exec_die
+1798141558 die
+1798141559 start
+1798141564 exec_create: /bin/sh -c python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/api/health', timeout=8)" || exit 1
+1798141564 exec_start: /bin/sh -c python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/api/health', timeout=8)" || exit 1
+1798141574 exec_die
+1798141584 kill
+1798141584 exec_create: /bin/sh -c python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/api/health', timeout=8)" || exit 1
+1798141584 exec_start: /bin/sh -c python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/api/health', timeout=8)" || exit 1
+1798141590 exec_die
+1798141590 health_status: healthy
+1798141594 kill
+1798141594 stop
+1798141594 die
+1798141594 destroy
+1798141595 create

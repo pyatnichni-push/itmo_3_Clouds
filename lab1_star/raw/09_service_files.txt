@@ -1,0 +1,21 @@
+# date: 2026-12-24T22:36:31+03:00
+# target: https://tk-riverhouse.ru
+# policy: sequential GET, max-time 15s, max-filesize 65536 bytes, sleep 0.35s (<=3 req/s)
+# note: bodies of non-200 responses are not printed; no secrets printed
+/.env                                            -> curl_rc=0 status_size_type=[404 3976 text/html; charset=utf-8]
+/.git/HEAD                                       -> curl_rc=0 status_size_type=[404 3976 text/html; charset=utf-8]
+/.git/config                                     -> curl_rc=0 status_size_type=[404 3976 text/html; charset=utf-8]
+/configuration.php.bak                           -> curl_rc=0 status_size_type=[404 3976 text/html; charset=utf-8]
+/configuration.php.old                           -> curl_rc=28 status_size_type=[000 0 ]
+/configuration.php~                              -> curl_rc=28 status_size_type=[000 0 ]
+/backup.zip                                      -> curl_rc=0 status_size_type=[404 3976 text/html; charset=utf-8]
+/backup.tar.gz                                   -> curl_rc=0 status_size_type=[404 3976 text/html; charset=utf-8]
+/site.zip                                        -> curl_rc=0 status_size_type=[404 3976 text/html; charset=utf-8]
+/www.zip                                         -> curl_rc=0 status_size_type=[404 3976 text/html; charset=utf-8]
+/nginx.conf                                      -> curl_rc=0 status_size_type=[404 3976 text/html; charset=utf-8]
+/administrator/manifests/files/joomla.xml        -> curl_rc=28 status_size_type=[000 0 ]
+# date: 2026-12-24T22:37:53+03:00
+# retry of previously timed-out service paths; sequential GET, max-time 25s, sleep 0.4s
+/configuration.php.old                           -> curl_rc=0 status_size_type=[404 3976 text/html; charset=utf-8]
+/configuration.php~                              -> curl_rc=0 status_size_type=[404 3976 text/html; charset=utf-8]
+/administrator/manifests/files/joomla.xml        -> curl_rc=0 status_size_type=[403 9 text/html; charset=iso-8859-1]

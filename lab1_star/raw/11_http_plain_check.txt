@@ -1,0 +1,11 @@
+# date: 2026-12-24T22:38:56+03:00
+# command: curl -sS --max-time 10 -D - -o /dev/null 'http://tk-riverhouse.ru/'
+HTTP/1.1 301 Moved Permanently
+Server: nginx/1.30.9
+Date: Thu, 24 Dec 2026 19:39:04 GMT
+Content-Type: text/html
+Content-Length: 169
+Connection: keep-alive
+Location: https://tk-riverhouse.ru:443/
+
+# curl_exit: 0

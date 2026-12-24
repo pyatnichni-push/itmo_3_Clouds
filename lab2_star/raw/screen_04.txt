@@ -1,0 +1,27 @@
+=== BEFORE ===
+BEFORE db: RestartCount=0 OOMKilled=false ExitCode=0 Status=running
+
+=== CRASH ===
+action_time: 2026-12-24T22:52:22+03:00
+action: docker exec -u postgres lab2_star-db-1 pg_ctl -D /var/lib/postgresql/data -m immediate stop
+waiting for server to shut down....kill_exit=137
+
+=== docker compose ps (2s after crash) ===
+--- 2s after crash: docker compose ps ---
+NAME                   IMAGE                COMMAND                  SERVICE    CREATED              STATUS                           PORTS
+lab2_star-backend-1    lab2_star-backend    "python app.py"          backend    About a minute ago   Up 54 seconds (healthy)          5000/tcp
+lab2_star-db-1         postgres:16-alpine   "docker-entrypoint.s…"   db         About a minute ago   Up 1 second (health: starting)   5432/tcp
+lab2_star-frontend-1   nginx:alpine         "/docker-entrypoint.…"   frontend   About a minute ago   Up 49 seconds (healthy)          0.0.0.0:18085->80/tcp, [::]:18085->80/tcp
+--- 2s after crash: inspect db ---
+RestartCount=1 Status=running OOMKilled=false ExitCode=0
+
+=== AFTER ===
+AFTER db: RestartCount=1 OOMKilled=false ExitCode=0 Status=running StartedAt=2026-12-24T19:52:22.350993274Z
+
+=== docker logs lab2_star-db-1 (recovery) ===
+2026-12-24 19:51:23.731 UTC [1] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-12-24 19:51:23.752 UTC [1] LOG:  database system is ready to accept connections
+2026-12-24 19:52:22.557 UTC [1] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-12-24 19:52:22.601 UTC [29] LOG:  database system was not properly shut down; automatic recovery in progress
+2026-12-24 19:52:22.605 UTC [29] LOG:  redo done at 0/15AB330 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-12-24 19:52:22.650 UTC [1] LOG:  database system is ready to accept connections

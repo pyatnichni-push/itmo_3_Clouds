@@ -1,0 +1,44 @@
+Source: gh run view --log / gh run view --json jobs
+
+Run 51661408253 (branch lab3-star-demo)  https://github.com/pyatnichni-push/itmo_3_Clouds/actions/runs/51661408253
+commit cbb49a7775285138c039987c7190058b6b9a4b3c  (compose DB_HOST=wrong-db)
+lint-and-test: success
+build-scan-push: success
+deploy-and-verify: failure
+
+--- deploy step ---
+=== Deploying lab3_star ===
+ Container lab3_star-backend-1 Error dependency backend failed to start
+dependency failed to start: container lab3_star-backend-1 is unhealthy
+##[error]Process completed with exit code 1.
+
+Run 51662276041 (branch lab3-star-demo)  https://github.com/pyatnichni-push/itmo_3_Clouds/actions/runs/51662276041
+commit 2f75a333a0eca34ac8ad70c741636c5883373f97  (app health query broken; compose also DB_HOST=wrong-db)
+lint-and-test: success
+build-scan-push: success
+deploy-and-verify: failure
+
+--- deploy step ---
+=== Deploying lab3_star ===
+BACKEND_IMAGE=ghcr.io/pyatnichni-push/itmo-clouds-backend:2f75a333a0eca34ac8ad70c741636c5883373f97
+FRONTEND_IMAGE=ghcr.io/pyatnichni-push/itmo-clouds-frontend:2f75a333a0eca34ac8ad70c741636c5883373f97
+ Container lab3_star-backend-1 Error dependency backend failed to start
+dependency failed to start: container lab3_star-backend-1 is unhealthy
+##[error]Process completed with exit code 1.
+
+--- dumped compose logs on failure ---
+backend-1  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend-1  |     ...<4 lines>...
+backend-1  |         connect_timeout=3,
+backend-1  |         ^^^^^^^^^^^^^^^^^^
+backend-1  |     )
+backend-1  |     ^
+backend-1  |   File "/home/appuser/.local/lib/python3.13/site-packages/psycopg2/__init__.py", line 122, in connect
+backend-1  |     conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+backend-1  | psycopg2.OperationalError: could not translate host name "wrong-db" to address: Temporary failure in name resolution
+backend-1  | 
+
+--- images pushed for bad commit ---
+2f75a333a0eca34ac8ad70c741636c5883373f97: digest: sha256:8765abc46065610530518070cbcb812ec9b34f03e88a1e7ba330f4df5a03a8c5 size: 1812
+2f75a333a0eca34ac8ad70c741636c5883373f97: digest: sha256:9345e9887eacaf71ade1afd189b393e8d3a8bcd9cccf612e10416e7a77b86d9d size: 2379
+Pushed ghcr.io/pyatnichni-push/itmo-clouds-backend:2f75a333a0eca34ac8ad70c741636c5883373f97 and ghcr.io/pyatnichni-push/itmo-clouds-frontend:2f75a333a0eca34ac8ad70c741636c5883373f97

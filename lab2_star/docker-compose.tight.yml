@@ -1,0 +1,17 @@
+# Оверрайд с заведомо тесными лимитами для демонстрации троттлинга и OOM.
+# Использование: docker compose -p lab2_star -f docker-compose.yml -f docker-compose.tight.yml up -d
+# Базовый docker-compose.yml при этом не меняется (там стабильные лимиты).
+services:
+  # 32m не стартует (OOM-kill healthcheck/процесса, RestartCount растёт) — 48m минимальный стартующий
+  backend:
+    cpus: 0.05
+    mem_limit: 48m
+    memswap_limit: 48m
+  frontend:
+    cpus: 0.05
+    mem_limit: 24m
+    memswap_limit: 24m
+  db:
+    cpus: 0.1
+    mem_limit: 96m
+    memswap_limit: 96m

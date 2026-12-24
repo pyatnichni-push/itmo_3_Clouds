@@ -1,0 +1,58 @@
+Source: gh run view --log / gh run view --json jobs
+
+Run 51661807970 (branch main)  https://github.com/pyatnichni-push/itmo_3_Clouds/actions/runs/51661807970
+commit 0493e7b6bd396942344e4d10460612f179bae768
+lint-and-test: success
+build-scan-push: success
+deploy-and-verify: success
+
+--- deploy step (main run) ---
+=== Deploying lab3_star ===
+BACKEND_IMAGE=ghcr.io/pyatnichni-push/itmo-clouds-backend:0493e7b6bd396942344e4d10460612f179bae768
+FRONTEND_IMAGE=ghcr.io/pyatnichni-push/itmo-clouds-frontend:0493e7b6bd396942344e4d10460612f179bae768
+ Image ghcr.io/pyatnichni-push/itmo-clouds-frontend:0493e7b6bd396942344e4d10460612f179bae768 Pulled 
+ Image ghcr.io/pyatnichni-push/itmo-clouds-backend:0493e7b6bd396942344e4d10460612f179bae768 Pulled 
+ Image postgres:16-alpine Pulled 
+ Container lab3_star-db-1 Healthy 
+ Container lab3_star-backend-1 Healthy 
+ Container lab3_star-db-1 Healthy 
+ Container lab3_star-backend-1 Healthy 
+ Container lab3_star-frontend-1 Healthy 
+--- GET /api/health ---
+{"database":"ok","status":"ok"}
+--- POST /api/notes ---
+{"id":1,"status":"ok","text":"deploy verification note"}
+--- GET /api/notes ---
+[{"id":1,"text":"deploy verification note"}]
+lab3_star-backend-1    ghcr.io/pyatnichni-push/itmo-clouds-backend:0493e7b6bd396942344e4d10460612f179bae768    "python app.py"          backend    18 seconds ago   Up 11 seconds (healthy)   5000/tcp
+lab3_star-db-1         postgres:16-alpine                                                                      "docker-entrypoint.s…"   db         20 seconds ago   Up 17 seconds (healthy)   5432/tcp
+lab3_star-frontend-1   ghcr.io/pyatnichni-push/itmo-clouds-frontend:0493e7b6bd396942344e4d10460612f179bae768   "/docker-entrypoint.…"   frontend   18 seconds ago   Up 5 seconds (healthy)    0.0.0.0:18086->80/tcp, [::]:18086->80/tcp
+DEPLOY_OK backend=ghcr.io/pyatnichni-push/itmo-clouds-backend:0493e7b6bd396942344e4d10460612f179bae768 frontend=ghcr.io/pyatnichni-push/itmo-clouds-frontend:0493e7b6bd396942344e4d10460612f179bae768
+
+--- live API check step (main run) ---
+##[group]Run curl -fsS "http://localhost:${FRONTEND_PORT}/api/health"
+curl -fsS "http://localhost:${FRONTEND_PORT}/api/health"
+curl -fsS "http://localhost:${FRONTEND_PORT}/api/notes"
+curl -fsS -X POST -H 'Content-Type: application/json' \
+curl -fsS "http://localhost:${FRONTEND_PORT}/api/notes"
+{"database":"ok","status":"ok"}
+[{"id":1,"text":"deploy verification note"}]
+{"id":2,"status":"ok","text":"workflow live check"}
+[{"id":2,"text":"workflow live check"},{"id":1,"text":"deploy verification note"}]
+
+--- push step (run 51660908036, same commit 0493e7b6) ---
+0493e7b6bd396942344e4d10460612f179bae768: digest: sha256:fa8c7532cd952cfabf54f9ff5693af698eebe4e80fb2f1b19c713a5c61ab0848 size: 1812
+0493e7b6bd396942344e4d10460612f179bae768: digest: sha256:becb51777bf5f965b466574760108ef7e082196dd0cff6da17cadd17acd1797e size: 2379
+Pushed ghcr.io/pyatnichni-push/itmo-clouds-backend:0493e7b6bd396942344e4d10460612f179bae768 and ghcr.io/pyatnichni-push/itmo-clouds-frontend:0493e7b6bd396942344e4d10460612f179bae768
+
+--- runner OS (from run log 51661807970) ---
+Ubuntu
+26.04.1
+LTS
+Image: ubuntu-26.04
+Version: 20261214.36.1
+
+--- job timings (gh run view 51661807970 --json jobs) ---
+lint-and-test  success  2026-12-24T20:29:43Z -> 2026-12-24T20:29:58Z
+build-scan-push  success  2026-12-24T20:30:03Z -> 2026-12-24T20:31:23Z
+deploy-and-verify  success  2026-12-24T20:31:31Z -> 2026-12-24T20:32:16Z

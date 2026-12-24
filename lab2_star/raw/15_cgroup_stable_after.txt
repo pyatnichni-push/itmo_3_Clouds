@@ -1,0 +1,88 @@
+=== cgroup_stats 2026-12-24T22:48:18+03:00 ===
+
+--- lab2_star-backend-1 ---
+status: running
+inspect: RestartCount=0 OOMKilled=false ExitCode=0 NanoCpus=2000000000 Memory=134217728 MemorySwap=134217728
+[cpu.max]        200000 100000
+[cpu.stat]
+  usage_usec 4869671
+  user_usec 4234709
+  system_usec 634962
+  nice_usec 0
+  core_sched.force_idle_usec 0
+  nr_periods 42
+  nr_throttled 5
+  throttled_usec 311481
+  nr_bursts 0
+  burst_usec 0
+[memory.max]     134217728
+[memory.current] 40161280
+[memory.events]
+  low 0
+  high 0
+  max 0
+  oom 0
+  oom_kill 0
+  oom_group_kill 0
+  sock_throttled 0
+[memory.peak]    49553408
+
+--- lab2_star-db-1 ---
+status: running
+inspect: RestartCount=0 OOMKilled=false ExitCode=0 NanoCpus=2000000000 Memory=268435456 MemorySwap=268435456
+[cpu.max]        200000 100000
+[cpu.stat]
+  usage_usec 4775552
+  user_usec 1428248
+  system_usec 3347303
+  nice_usec 0
+  core_sched.force_idle_usec 0
+  nr_periods 45
+  nr_throttled 20
+  throttled_usec 4141766
+  nr_bursts 0
+  burst_usec 0
+[memory.max]     268435456
+[memory.current] 24731648
+[memory.events]
+  low 0
+  high 0
+  max 0
+  oom 0
+  oom_kill 0
+  oom_group_kill 0
+  sock_throttled 0
+[memory.peak]    50270208
+
+--- lab2_star-frontend-1 ---
+status: running
+inspect: RestartCount=0 OOMKilled=false ExitCode=0 NanoCpus=500000000 Memory=67108864 MemorySwap=67108864
+[cpu.max]        50000 100000
+[cpu.stat]
+  usage_usec 435378
+  user_usec 194690
+  system_usec 240687
+  nice_usec 0
+  core_sched.force_idle_usec 0
+  nr_periods 34
+  nr_throttled 0
+  throttled_usec 0
+  nr_bursts 0
+  burst_usec 0
+[memory.max]     67108864
+[memory.current] 13680640
+[memory.events]
+  low 0
+  high 0
+  max 0
+  oom 0
+  oom_kill 0
+  oom_group_kill 0
+  sock_throttled 0
+[memory.peak]    14430208
+
+=== docker stats --no-stream ===
+NAME                   CPU %     MEM USAGE / LIMIT   MEM %     PIDS
+lab2_star-backend-1    0.01%     33.05MiB / 128MiB   25.82%    1
+lab2_star-db-1         0.01%     18.53MiB / 256MiB   7.24%     6
+lab2_star-frontend-1   0.00%     7.887MiB / 64MiB    12.32%    9

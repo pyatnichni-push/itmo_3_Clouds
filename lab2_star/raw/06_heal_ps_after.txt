@@ -1,0 +1,7 @@
+--- 2s after crash: docker compose ps ---
+NAME                   IMAGE                COMMAND                  SERVICE    CREATED              STATUS                           PORTS
+lab2_star-backend-1    lab2_star-backend    "python app.py"          backend    About a minute ago   Up About a minute (healthy)      5000/tcp
+lab2_star-db-1         postgres:16-alpine   "docker-entrypoint.s…"   db         2 minutes ago        Up 1 second (health: starting)   5432/tcp
+lab2_star-frontend-1   nginx:alpine         "/docker-entrypoint.…"   frontend   2 minutes ago        Up 2 minutes (healthy)           0.0.0.0:18085->80/tcp, [::]:18085->80/tcp
+--- 2s after crash: inspect db ---
+RestartCount=1 Status=running OOMKilled=false ExitCode=0

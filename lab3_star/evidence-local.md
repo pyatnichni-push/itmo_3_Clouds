@@ -43,7 +43,7 @@ bash -n lab3_star/scripts/rollback.sh
 Результат: exit code 0 (`BASH_N_OK`). `shellcheck` на хосте не установлен — не запускался.
 
 5. Версии GitHub Actions (проверено, что не `@main`/`@master`):
-`actions/checkout@v4`, `actions/setup-python@v5`, `docker/setup-buildx-action@v3`, `docker/login-action@v3`, `docker/build-push-action@v6`, `aquasecurity/trivy-action@v0.28.0` (тег `v0.28.0` подтверждён в списке тегов апстрима).
+`actions/checkout@v4`, `actions/setup-python@v5`, `docker/setup-buildx-action@v3`, `docker/login-action@v3`, `docker/build-push-action@v6`, `aquasecurity/trivy-action@v0.36.0`. Изначально был закреплён `v0.28.0`, но первый живой прогон в Actions упал на его зависимости `aquasecurity/setup-trivy@v0.2.1` (её нет в апстриме), поэтому версия обновлена до `v0.36.0`; подробности и логи — в `evidence-github.md`.
 
 ## Реальная локальная Docker-проверка (выполнена после завершения замеров lab2*)
 
@@ -122,7 +122,7 @@ docker compose -p lab3_star -f lab3_star/docker-compose.yml down --remove-orphan
 ## Что не проверялось локально (и почему)
 
 - `flake8` и `pytest` не установлены в системном Python хоста, а установка пакетов вне контракта не выполнялась (запрет на изменение окружения). Обе проверки выполняются в job `lint-and-test` workflow `lab3-star.yml`.
-- Trivy-скан, push в GHCR, работа самих workflow на `ubuntu-latest` и pull образов по SHA-тегам из GHCR проверяются только в GitHub Actions.
+- Trivy-скан, push в GHCR, работа самих workflow на `ubuntu-latest` и pull образов по SHA-тегам из GHCR проверены в GitHub Actions — см. `evidence-github.md` (живые прогоны, включая срабатывание Trivy-гейта, сломанный релиз и откат за 23.49 с).
 
 ## Команды для повторной локальной Docker-проверки
 

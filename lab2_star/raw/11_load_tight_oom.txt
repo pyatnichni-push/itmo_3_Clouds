@@ -1,0 +1,10 @@
+=== load_test ===
+url:          http://127.0.0.1:18085/api/notes
+method:       POST
+requests:     16  concurrency: 8
+elapsed:      3.83s  rps: 4.2
+status codes: 502=16
+transport errors: 0
+latency ms:
+  avg=1627.8  p50=1620.1  p95=2162.1  p99=2170.4  max=2170.4
+result: DEGRADED

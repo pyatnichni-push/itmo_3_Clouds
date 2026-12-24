@@ -1,0 +1,55 @@
+=== TIGHT LIMITS: backend 0.05 CPU / 48m, db 0.1 CPU / 96m, frontend 0.05 / 24m ===
+=== before load (cgroup) ===
+--- lab2_star-backend-1 ---
+inspect: RestartCount=0 OOMKilled=false ExitCode=0 NanoCpus=50000000 Memory=50331648 MemorySwap=50331648
+[cpu.max]        5000 100000
+  nr_throttled 308
+  throttled_usec 43898999
+[memory.peak]    50331648
+--- lab2_star-db-1 ---
+inspect: RestartCount=0 OOMKilled=false ExitCode=0 NanoCpus=100000000 Memory=100663296 MemorySwap=100663296
+[cpu.max]        10000 100000
+  nr_throttled 68
+  throttled_usec 4986156
+[memory.peak]    27451392
+--- lab2_star-frontend-1 ---
+inspect: RestartCount=0 OOMKilled=false ExitCode=0 NanoCpus=50000000 Memory=25165824 MemorySwap=25165824
+[cpu.max]        5000 100000
+  nr_throttled 32
+  throttled_usec 3012235
+[memory.peak]    22548480
+
+=== load: GET /api/notes n=100 c=10 ===
+=== load_test ===
+url:          http://127.0.0.1:18085/api/notes
+method:       GET
+requests:     100  concurrency: 10
+elapsed:      16.86s  rps: 5.9
+status codes: 200=100
+transport errors: 0
+latency ms:
+  avg=1630.3  p50=1597.8  p95=2695.2  p99=2999.2  max=3097.6
+result: OK
+
+=== after load (cgroup) ===
+--- lab2_star-backend-1 ---
+inspect: RestartCount=0 OOMKilled=false ExitCode=0 NanoCpus=50000000 Memory=50331648 MemorySwap=50331648
+[cpu.max]        5000 100000
+  nr_throttled 737
+  throttled_usec 151736140
+  oom_kill 0
+[memory.peak]    50331648
+--- lab2_star-db-1 ---
+inspect: RestartCount=0 OOMKilled=false ExitCode=0 NanoCpus=100000000 Memory=100663296 MemorySwap=100663296
+[cpu.max]        10000 100000
+  nr_throttled 158
+  throttled_usec 15006874
+  oom_kill 0
+[memory.peak]    36724736
+--- lab2_star-frontend-1 ---
+inspect: RestartCount=0 OOMKilled=false ExitCode=0 NanoCpus=50000000 Memory=25165824 MemorySwap=25165824
+[cpu.max]        5000 100000
+  nr_throttled 132
+  throttled_usec 13459695
+  oom_kill 0
+[memory.peak]    22548480

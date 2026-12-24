@@ -1,0 +1,2 @@
+/lab2_star-backend-1 RestartCount=3 OOMKilled=false ExitCode=0 Status=running
+{"Status":"starting","FailingStreak":0,"Log":[{"Start":"2026-12-24T22:39:16.46942602+03:00","End":"2026-12-24T22:39:21.514098347+03:00","ExitCode":137,"Output":""},{"Start":"2026-12-24T22:39:27.284306208+03:00","End":"2026-12-24T22:39:30.927571365+03:00","ExitCode":137,"Output":""},{"Start":"2026-12-24T22:39:36.75992052+03:00","End":"2026-12-24T22:39:42.610811952+03:00","ExitCode":137,"Output":""}]}

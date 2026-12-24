@@ -1,0 +1,59 @@
+=== TIGHT LIMITS OOM: POST 2MB x 16, concurrency 8 (raw/11_load_tight_oom.txt) ===
+=== load_test ===
+url:          http://127.0.0.1:18085/api/notes
+method:       POST
+requests:     16  concurrency: 8
+elapsed:      3.83s  rps: 4.2
+status codes: 502=16
+transport errors: 0
+latency ms:
+  avg=1627.8  p50=1620.1  p95=2162.1  p99=2170.4  max=2170.4
+result: DEGRADED
+
+=== second run: POST 2MB x 8, concurrency 8 (raw/12_load_tight_oom.txt) ===
+=== load_test ===
+url:          http://127.0.0.1:18085/api/notes
+method:       POST
+requests:     8  concurrency: 8
+elapsed:      1.21s  rps: 6.6
+status codes: 502=8
+transport errors: 0
+latency ms:
+  avg=1167.8  p50=1169.7  p95=1196.5  p99=1196.5  max=1196.5
+result: DEGRADED
+
+=== docker events lab2_star-backend-1 (raw/12_events_tight_oom.txt) ===
+1798141558 oom
+1798141558 exec_die
+1798141558 die
+1798141559 start
+1798141564 exec_create: /bin/sh -c python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/api/health', timeout=8)" || exit 1
+1798141564 exec_start: /bin/sh -c python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/api/health', timeout=8)" || exit 1
+1798141574 exec_die
+1798141584 kill
+1798141584 exec_create: /bin/sh -c python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/api/health', timeout=8)" || exit 1
+1798141584 exec_start: /bin/sh -c python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/api/health', timeout=8)" || exit 1
+1798141590 exec_die
+1798141590 health_status: healthy
+1798141594 kill
+1798141594 stop
+1798141594 die
+1798141594 destroy
+1798141595 create
+
+=== docker inspect after second OOM (raw/12_tight_oom_inspect.txt) ===
+/lab2_star-backend-1 RestartCount=2 OOMKilled=false ExitCode=0 Status=running
+
+=== docker stats during OOM run (peak, raw/11_tight_oom_watch.txt) ===
+--- sample 16 2026-12-24T22:45:04+03:00 ---
+/lab2_star-backend-1 RestartCount=1 OOMKilled=false ExitCode=0 Status=running
+/lab2_star-db-1 RestartCount=0 OOMKilled=false ExitCode=0 Status=running
+/lab2_star-frontend-1 RestartCount=0 OOMKilled=false ExitCode=0 Status=running
+lab2_star-backend-1	5.10%	40MiB / 48MiB	83.34%
+lab2_star-db-1	3.87%	20.4MiB / 96MiB	21.25%
+lab2_star-frontend-1	0.00%	12.32MiB / 24MiB	51.33%
+--- sample 17 2026-12-24T22:45:07+03:00 ---
+/lab2_star-backend-1 RestartCount=1 OOMKilled=false ExitCode=0 Status=running
+
+=== timeline from events: oom at epoch 1798141558 -> health_status: healthy at 1798141590 (+32 s) ===
+=== (контейнер перезапущен restart-политикой; 2-й OOM-прогон: RestartCount 1 -> 2) ===

@@ -1,0 +1,91 @@
+name: lab2_star
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - backend_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+    # stable limits (подобраны по замерам, см. evidence.md):
+    # db: на 1 CPU и 2 CPU ловили burst-троттлинг (nr_throttled 44 / 20),
+    # на 4.0 CPU — ноль при том же профиле нагрузки
+    cpus: 4.0
+    mem_limit: 256m
+    memswap_limit: 256m
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      DB_HOST: db
+      DB_NAME: postgres
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      DB_PORT: 5432
+      DB_RETRY_ATTEMPTS: 10
+      DB_RETRY_DELAY: 0.5
+      DB_CONNECT_TIMEOUT: 2
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - frontend_net
+      - backend_net
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/api/health', timeout=8)\" || exit 1"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 10s
+    # stable limits (подобраны по замерам, см. evidence.md):
+    # backend под нагрузкой c=20 доходил до ~0.9 CPU; при 1.0 / 1.5 / 2.0 CPU
+    # оставался burst-троттлинг (nr_throttled 20 / 27 / 5 после GET+POST,
+    # raw/07, raw/14, raw/15) -> на 4.0 CPU троттлинг 0
+    cpus: 4.0
+    mem_limit: 128m
+    memswap_limit: 128m
+
+  frontend:
+    image: nginx:alpine
+    restart: unless-stopped
+    ports:
+      - "18085:80"
+    volumes:
+      - ./index.html:/usr/share/nginx/html/index.html:ro
+      - ./nginx_docker.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - frontend_net
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/ || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+    # stable limits (подобраны по замерам, см. evidence.md)
+    cpus: 0.5
+    mem_limit: 64m
+    memswap_limit: 64m
+
+volumes:
+  pgdata:
+
+networks:
+  frontend_net:
+  backend_net:

@@ -1,0 +1,20 @@
+==========================================================================================
+           TIGHT LIMITS                          |            STABLE LIMITS
+==========================================================================================
+backend : 0.05 CPU, 48m (32m not starting)         | backend : 4.0 CPU, 128m
+db      : 0.10 CPU, 96m                            | db      : 4.0 CPU, 256m
+frontend: 0.05 CPU, 24m                            | frontend: 0.5 CPU,  64m
+------------------------------------------------------------------------------------------
+GET n=100 c=10:  rps 5.9, avg 1630ms, p95 2695ms  | GET n=300 c=20: rps 242, avg 80ms, p95 103ms
+  status 200=100                                   |   status 200=300 (0 errors)
+backend nr_throttled: 308 -> 737 (+429)            | final run: nr_throttled=0 for all services
+backend throttled_usec: 43.9s -> 151.7s            | backend memory.peak: 54.6 MB / 128 MiB
+backend memory.peak: 50.3MB (ceiling 48 MiB hit)   | db memory.peak: 50.2 MB / 256 MiB
+POST 2MB x16 c=8: 502=16, RestartCount 0 -> 1      | POST n=200 c=10: 201=200, avg 29ms, p95 39ms
+POST 2MB x8  c=8: 502=8, events oom->die->start    | RestartCount=0, OOMKilled=false, oom_kill=0
+  RestartCount 1 -> 2; healthy at oom +32 s        | cgroup cpu nr_throttled=0, throttled_usec=0
+32m: up --wait unhealthy; RestartCount=3;          |
+  healthcheck ExitCode=137                         |
+-- self-heal: pg_ctl -m immediate crash -> db restarted by policy (RestartCount=1),
+   postgres recovery log, 55/55 health + 55/55 notes = 200, 0 failures
+-- manual stop db: 503 JSON {"status":"error","error":"database unavailable"} after 4.5s

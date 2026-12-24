@@ -1,0 +1,10 @@
+=== load_test ===
+url:          http://127.0.0.1:18085/api/notes
+method:       POST
+requests:     30  concurrency: 30
+elapsed:      4.12s  rps: 7.3
+status codes: 201=30
+transport errors: 0
+latency ms:
+  avg=2289.1  p50=1907.4  p95=4075.7  p99=4091.4  max=4091.4
+result: OK

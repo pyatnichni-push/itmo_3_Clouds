@@ -1,0 +1,54 @@
+$ docker inspect (limits / restart / oom)
+/lab2_star-db-1 Status=running Health=healthy RestartCount=0 OOMKilled=false NanoCpus=4000000000 Memory=268435456 MemorySwap=268435456
+/lab2_star-backend-1 Status=running Health=healthy RestartCount=0 OOMKilled=false NanoCpus=4000000000 Memory=134217728 MemorySwap=134217728
+/lab2_star-frontend-1 Status=running Health=healthy RestartCount=0 OOMKilled=false NanoCpus=500000000 Memory=67108864 MemorySwap=67108864
+
+=== cgroup v2: cpu.stat / memory.* ===
+--- lab2_star-backend-1 ---
+status: running
+inspect: RestartCount=0 OOMKilled=false ExitCode=0 NanoCpus=4000000000 Memory=134217728 MemorySwap=134217728
+[cpu.max]        400000 100000
+    usage_usec 5602928
+    nr_periods 56
+    nr_throttled 0
+    throttled_usec 0
+[memory.max]     134217728
+[memory.current] 44408832
+[memory.events]
+    max 0
+    oom 0
+    oom_kill 0
+    oom_group_kill 0
+[memory.peak]    54583296
+--- lab2_star-db-1 ---
+status: running
+inspect: RestartCount=0 OOMKilled=false ExitCode=0 NanoCpus=4000000000 Memory=268435456 MemorySwap=268435456
+[cpu.max]        400000 100000
+    usage_usec 4922912
+    nr_periods 63
+    nr_throttled 0
+    throttled_usec 0
+[memory.max]     268435456
+[memory.current] 25350144
+[memory.events]
+    max 0
+    oom 0
+    oom_kill 0
+    oom_group_kill 0
+[memory.peak]    50212864
+--- lab2_star-frontend-1 ---
+status: running
+inspect: RestartCount=0 OOMKilled=false ExitCode=0 NanoCpus=500000000 Memory=67108864 MemorySwap=67108864
+[cpu.max]        50000 100000
+    usage_usec 560823
+    nr_periods 45
+    nr_throttled 0
+    throttled_usec 0
+[memory.max]     67108864
+[memory.current] 13737984
+[memory.events]
+    max 0
+    oom 0
+    oom_kill 0
+    oom_group_kill 0
+[memory.peak]    14671872

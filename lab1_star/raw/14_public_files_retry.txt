@@ -1,0 +1,82 @@
+# date: 2026-12-24T22:41:22+03:00
+# retry of public Joomla distribution files that timed out in raw/10_public_joomla_files.txt
+# command: curl -sS --max-time 25 -D - 'https://tk-riverhouse.ru/htaccess.txt' | head -c 1400
+# curl_rc: 0
+HTTP/2 200 
+server: nginx/1.30.9
+date: Thu, 24 Dec 2026 19:41:22 GMT
+content-type: text/plain; charset=UTF-8
+content-length: 6899
+x-content-type-options: nosniff
+last-modified: Tue, 23 Sep 2025 18:56:14 GMT
+etag: "1af3-63f7c7d7b6f80"
+accept-ranges: bytes
+strict-transport-security: max-age=31536000;
+
+# body_bytes: 6899
+##
+# @package    Joomla
+# @copyright  (C) 2005 Open Source Matters, Inc. <https://www.joomla.org>
+# @license    GNU General Public License version 2 or later; see LICENSE.txt
+##
+
+##
+# READ THIS COMPLETELY IF YOU CHOOSE TO USE THIS FILE!
+#
+# The line 'Options +FollowSymLinks' may cause problems with some server configurations.
+# It is required for the use of Apache mod_rewrite, but it may have already been set by
+# your server administrator in a way that disallows changing it in this .htaccess file.
+# If using it causes your site to produce an error, comment it out (add # to the
+# beginning of the line), reload your site in your browser and test your sef urls. If
+# they work, then it has been set by your server administrator and you do not need to
+# set it here.
+##
+
+## MISSING CSS OR JAVASCRIPT ERRORS
+#
+# If your site looks strange after enabling this file, then your server is probably already
+# gzipping css and js files and you should comment out the GZIP section of this file.
+##
+
+## OPENLITESPEED
+#
+# If you are using an OpenLiteSpeed web server then any changes made to this file will
+# not take effect until you have restarted the web server.
+##
+
+## Can be commented out if causes e
+
+# command: curl -sS --max-time 25 -D - 'https://tk-riverhouse.ru/web.config.txt' | head -c 1400
+# curl_rc: 0
+HTTP/2 200 
+server: nginx/1.30.9
+date: Thu, 24 Dec 2026 19:41:43 GMT
+content-type: text/plain; charset=UTF-8
+content-length: 2974
+x-content-type-options: nosniff
+last-modified: Tue, 23 Sep 2025 18:56:14 GMT
+etag: "b9e-63f7c7d7b6f80"
+accept-ranges: bytes
+strict-transport-security: max-age=31536000;
+
+# body_bytes: 2974
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+   <location path=".">
+   <system.webServer>
+       <directoryBrowse enabled="false" />
+       <rewrite>
+           <rules>
+               <rule name="Joomla! Common Exploits Prevention" stopProcessing="true">
+                   <match url="^(.*)$" ignoreCase="false" />
+                   <conditions logicalGrouping="MatchAny">
+                       <add input="{QUERY_STRING}" pattern="base64_encode[^(]*\([^)]*\)" ignoreCase="false" />
+                       <add input="{QUERY_STRING}" pattern="(&gt;|%3C)([^s]*s)+cript.*(&lt;|%3E)" />
+                       <add input="{QUERY_STRING}" pattern="GLOBALS(=|\[|\%[0-9A-Z]{0,2})" ignoreCase="false" />
+                       <add input="{QUERY_STRING}" pattern="_REQUEST(=|\[|\%[0-9A-Z]{0,2})" ignoreCase="false" />
+                   </conditions>
+                   <action type="CustomResponse" url="index.php" statusCode="403" statusReason="Forbidden" statusDescription="Forbidden" />
+               </rule>
+               <rule name="Joomla! API Application SEF URLs">
+                   <match url="^api/(.*)" ignoreCase="false" />
+                   <conditions logicalGrouping="MatchA

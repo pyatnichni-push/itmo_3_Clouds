@@ -1,0 +1,4 @@
+NAME                   IMAGE                COMMAND                  SERVICE    CREATED              STATUS                        PORTS
+lab2_star-backend-1    lab2_star-backend    "python app.py"          backend    About a minute ago   Up About a minute (healthy)   5000/tcp
+lab2_star-db-1         postgres:16-alpine   "docker-entrypoint.s…"   db         About a minute ago   Up 25 seconds (healthy)       5432/tcp
+lab2_star-frontend-1   nginx:alpine         "/docker-entrypoint.…"   frontend   About a minute ago   Up About a minute (healthy)   0.0.0.0:18085->80/tcp, [::]:18085->80/tcp

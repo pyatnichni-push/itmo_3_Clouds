@@ -1,0 +1,15 @@
+ Container lab2_star-db-1 Recreate 
+ Container lab2_star-db-1 Recreated 
+ Container lab2_star-backend-1 Recreate 
+ Container lab2_star-backend-1 Recreated 
+ Container lab2_star-frontend-1 Recreate 
+ Container lab2_star-frontend-1 Recreated 
+ Container lab2_star-db-1 Starting 
+ Container lab2_star-db-1 Started 
+ Container lab2_star-db-1 Waiting 
+ Container lab2_star-db-1 Healthy 
+ Container lab2_star-backend-1 Starting 
+ Container lab2_star-backend-1 Started 
+ Container lab2_star-backend-1 Waiting 
+ Container lab2_star-backend-1 Error dependency backend failed to start
+dependency failed to start: container lab2_star-backend-1 is unhealthy

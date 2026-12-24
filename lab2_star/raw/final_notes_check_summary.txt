@@ -1,0 +1,18 @@
+=== 2026-12-24T23:18:46+03:00 ===
+$ curl -s -o /tmp/notes.json -w "%{http_code}\n" http://127.0.0.1:18085/api/notes
+200
+notes_total=1631
+newest_3=[{"id": 1663, "text": "load-final-post-198-1798141919996"}, {"id": 1662, "text": "load-final-post-199-1798141919998"}, {"id": 1661, "text": "load-final-post-196-1798141919989"}]
+oldest={"id": 1, "text": "hello stable"}
+contains_first_note=True
+
+$ curl -s -i http://127.0.0.1:18085/api/health
+HTTP/1.1 200 OK
+Server: nginx/1.31.11
+Date: Thu, 24 Dec 2026 20:18:46 GMT
+Content-Type: application/json
+Content-Length: 32
+Connection: keep-alive
+
+{"database":"up","status":"ok"}
+

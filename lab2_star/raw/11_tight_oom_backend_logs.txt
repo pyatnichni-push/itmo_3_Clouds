@@ -1,0 +1,40 @@
+172.28.0.3 - - [24/Dec/2026 19:42:24] "[35m[1mPOST /api/notes HTTP/1.1[0m" 201 -
+172.28.0.3 - - [24/Dec/2026 19:42:24] "[35m[1mPOST /api/notes HTTP/1.1[0m" 201 -
+172.28.0.3 - - [24/Dec/2026 19:42:25] "[35m[1mPOST /api/notes HTTP/1.1[0m" 201 -
+172.28.0.3 - - [24/Dec/2026 19:42:25] "[35m[1mPOST /api/notes HTTP/1.1[0m" 201 -
+172.28.0.3 - - [24/Dec/2026 19:42:25] "[35m[1mPOST /api/notes HTTP/1.1[0m" 201 -
+172.28.0.3 - - [24/Dec/2026 19:42:25] "[35m[1mPOST /api/notes HTTP/1.1[0m" 201 -
+172.28.0.3 - - [24/Dec/2026 19:42:25] "[35m[1mPOST /api/notes HTTP/1.1[0m" 201 -
+172.28.0.3 - - [24/Dec/2026 19:42:25] "[35m[1mPOST /api/notes HTTP/1.1[0m" 201 -
+172.28.0.3 - - [24/Dec/2026 19:42:26] "[35m[1mPOST /api/notes HTTP/1.1[0m" 201 -
+172.28.0.3 - - [24/Dec/2026 19:42:26] "[35m[1mPOST /api/notes HTTP/1.1[0m" 201 -
+172.28.0.3 - - [24/Dec/2026 19:42:26] "[35m[1mPOST /api/notes HTTP/1.1[0m" 201 -
+172.28.0.3 - - [24/Dec/2026 19:42:26] "[35m[1mPOST /api/notes HTTP/1.1[0m" 201 -
+172.28.0.3 - - [24/Dec/2026 19:42:26] "[35m[1mPOST /api/notes HTTP/1.1[0m" 201 -
+172.28.0.3 - - [24/Dec/2026 19:42:26] "[35m[1mPOST /api/notes HTTP/1.1[0m" 201 -
+172.28.0.3 - - [24/Dec/2026 19:42:26] "[35m[1mPOST /api/notes HTTP/1.1[0m" 201 -
+172.28.0.3 - - [24/Dec/2026 19:42:26] "[35m[1mPOST /api/notes HTTP/1.1[0m" 201 -
+172.28.0.3 - - [24/Dec/2026 19:42:26] "[35m[1mPOST /api/notes HTTP/1.1[0m" 201 -
+172.28.0.3 - - [24/Dec/2026 19:42:26] "[35m[1mPOST /api/notes HTTP/1.1[0m" 201 -
+172.28.0.3 - - [24/Dec/2026 19:42:27] "[35m[1mPOST /api/notes HTTP/1.1[0m" 201 -
+172.28.0.3 - - [24/Dec/2026 19:42:27] "[35m[1mPOST /api/notes HTTP/1.1[0m" 201 -
+172.28.0.3 - - [24/Dec/2026 19:42:27] "[35m[1mPOST /api/notes HTTP/1.1[0m" 201 -
+172.28.0.3 - - [24/Dec/2026 19:42:27] "[35m[1mPOST /api/notes HTTP/1.1[0m" 201 -
+127.0.0.1 - - [24/Dec/2026 19:42:33] "GET /api/health HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 19:42:49] "GET /api/health HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 19:43:04] "GET /api/health HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 19:43:20] "GET /api/health HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 19:43:36] "GET /api/health HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 19:43:52] "GET /api/health HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 19:44:08] "GET /api/health HTTP/1.1" 200 -
+ * Serving Flask app 'app'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.29.0.3:5000
+[33mPress CTRL+C to quit[0m
+127.0.0.1 - - [24/Dec/2026 19:44:53] "GET /api/health HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 19:45:09] "GET /api/health HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 19:45:25] "GET /api/health HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 19:45:44] "GET /api/health HTTP/1.1" 200 -

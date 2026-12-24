@@ -1,0 +1,24 @@
+# date: 2026-12-24T22:33:56+03:00
+# command: curl -sS --max-time 20 'https://tk-riverhouse.ru/definitely-not-existing-9f3a7c' | head -c 1200
+<!DOCTYPE html>
+<html lang="ru-ru" dir="ltr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Страница не найдена</title>
+    <link rel="icon" href="/templates/riverhouse/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="/templates/riverhouse/css/template.css?v=1.0.0">
+    <script src="/templates/riverhouse/js/template.js?v=1.0.0" defer></script>
+</head>
+<body class="site error-page">
+    <div class="wrapper">
+        <header class="header">
+            <div class="container header__container">
+                <div class="header__item header__mobile">
+                    <a href="/#about" class="text-blue uppercase">о бизнес центре <br></a>
+                    <a href="/#choice" class="text-blue uppercase">покупки и развлечения</a>
+                </div>
+                <div class="header__info">
+                    <a target="_blank" rel="noopener" href="https://maps.yandex.ru/?rtext=~59.977080,30.316470&amp;rtt=auto" class="text-blue">ПОСТРОИТЬ <br>МАРШРУТ</a>
+                    <div>
+                        <address>УЛ

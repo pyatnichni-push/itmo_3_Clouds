@@ -1,0 +1,15 @@
+=== TIGHT 32m: backend does not start ===
+NAME                  IMAGE                COMMAND                  SERVICE   CREATED          STATUS                            PORTS
+lab2_star-backend-1   lab2_star-backend    "python app.py"          backend   45 seconds ago   Up 8 seconds (health: starting)   5000/tcp
+lab2_star-db-1        postgres:16-alpine   "docker-entrypoint.s…"   db        45 seconds ago   Up 34 seconds (healthy)           5432/tcp
+
+/lab2_star-backend-1 RestartCount=2 OOMKilled=false ExitCode=0 Status=running NanoCpus=50000000 Memory=33554432
+/lab2_star-db-1 RestartCount=0 OOMKilled=false ExitCode=0 Status=running NanoCpus=100000000 Memory=100663296
+/lab2_star-frontend-1 RestartCount=0 OOMKilled=false ExitCode=0 Status=created NanoCpus=50000000 Memory=25165824
+
+=== backend inspect + healthcheck log (32m) ===
+/lab2_star-backend-1 RestartCount=3 OOMKilled=false ExitCode=0 Status=running
+{"Status":"starting","FailingStreak":0,"Log":[{"Start":"2026-12-24T22:39:16.46942602+03:00","End":"2026-12-
+    24T22:39:21.514098347+03:00","ExitCode":137,"Output":""},{"Start":"2026-12-24T22:39:27.284306208+03:00","End":"2026-12-
+    24T22:39:30.927571365+03:00","ExitCode":137,"Output":""},{"Start":"2026-12-24T22:39:36.75992052+03:00","End":"2026-12-
+    24T22:39:42.610811952+03:00","ExitCode":137,"Output":""}]}

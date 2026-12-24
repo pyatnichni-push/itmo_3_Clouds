@@ -1,0 +1,41 @@
+=== STABLE GET /api/notes n=300 c=20 ===
+=== load_test ===
+url:          http://127.0.0.1:18085/api/notes
+method:       GET
+requests:     300  concurrency: 20
+elapsed:      1.24s  rps: 242.4
+status codes: 200=300
+transport errors: 0
+latency ms:
+  avg=79.7  p50=78.8  p95=102.7  p99=118.6  max=128.0
+result: OK
+
+=== STABLE POST /api/notes n=200 c=10 ===
+=== load_test ===
+url:          http://127.0.0.1:18085/api/notes
+method:       POST
+requests:     200  concurrency: 10
+elapsed:      0.60s  rps: 334.2
+status codes: 201=200
+transport errors: 0
+latency ms:
+  avg=29.1  p50=27.8  p95=39.4  p99=49.8  max=51.7
+result: OK
+
+=== docker stats during GET (samples) ===
+--- sample 1 2026-12-24T22:51:43+03:00 ---
+lab2_star-backend-1	87.29%	37.26MiB / 128MiB	29.11%
+lab2_star-db-1	64.60%	18.71MiB / 256MiB	7.31%
+lab2_star-frontend-1	5.29%	8.578MiB / 64MiB	13.40%
+--- sample 2 2026-12-24T22:51:46+03:00 ---
+...
+--- sample 6 2026-12-24T22:51:54+03:00 ---
+lab2_star-backend-1	25.60%	37.5MiB / 128MiB	29.30%
+lab2_star-db-1	0.62%	18.59MiB / 256MiB	7.26%
+lab2_star-frontend-1	2.18%	8.367MiB / 64MiB	13.07%
+=== docker stats during POST (sample 1) ===
+--- sample 1 2026-12-24T22:51:59+03:00 ---
+lab2_star-backend-1	0.01%	37.39MiB / 128MiB	29.21%
+lab2_star-db-1	0.01%	18.79MiB / 256MiB	7.34%
+lab2_star-frontend-1	8.17%	13.06MiB / 64MiB	20.40%
+--- sample 2 2026-12-24T22:52:01+03:00 ---

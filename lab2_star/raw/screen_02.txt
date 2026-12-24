@@ -1,0 +1,38 @@
+$ docker compose -p lab2_star up -d --wait
+ Network lab2_star_backend_net Creating 
+ Network lab2_star_backend_net Created 
+ Network lab2_star_frontend_net Creating 
+ Network lab2_star_frontend_net Created 
+ Container lab2_star-db-1 Creating 
+ Container lab2_star-db-1 Created 
+ Container lab2_star-backend-1 Creating 
+ Container lab2_star-backend-1 Created 
+ Container lab2_star-frontend-1 Creating 
+ Container lab2_star-frontend-1 Created 
+ Container lab2_star-db-1 Starting 
+ Container lab2_star-db-1 Started 
+ Container lab2_star-db-1 Waiting 
+ Container lab2_star-db-1 Healthy 
+ Container lab2_star-backend-1 Starting 
+ Container lab2_star-backend-1 Started 
+ Container lab2_star-backend-1 Waiting 
+ Container lab2_star-backend-1 Healthy 
+ Container lab2_star-frontend-1 Starting 
+ Container lab2_star-frontend-1 Started 
+ Container lab2_star-frontend-1 Waiting 
+ Container lab2_star-db-1 Waiting 
+ Container lab2_star-backend-1 Waiting 
+ Container lab2_star-backend-1 Healthy 
+ Container lab2_star-db-1 Healthy 
+ Container lab2_star-frontend-1 Healthy 
+
+$ docker compose -p lab2_star ps
+NAME                   IMAGE                COMMAND                  SERVICE    CREATED          STATUS                    PORTS
+lab2_star-backend-1    lab2_star-backend    "python app.py"          backend    18 seconds ago   Up 11 seconds (healthy)   5000/tcp
+lab2_star-db-1         postgres:16-alpine   "docker-entrypoint.s…"   db         18 seconds ago   Up 17 seconds (healthy)   5432/tcp
+lab2_star-frontend-1   nginx:alpine         "/docker-entrypoint.…"   frontend   17 seconds ago   Up 5 seconds (healthy)    0.0.0.0:18085->80/tcp, [::]:18085->80/tcp
+
+$ docker inspect (limits / restart / oom)
+/lab2_star-db-1 Status=running Health=healthy RestartCount=0 OOMKilled=false NanoCpus=4000000000 Memory=268435456 MemorySwap=268435456
+/lab2_star-backend-1 Status=running Health=healthy RestartCount=0 OOMKilled=false NanoCpus=4000000000 Memory=134217728 MemorySwap=134217728
+/lab2_star-frontend-1 Status=running Health=healthy RestartCount=0 OOMKilled=false NanoCpus=500000000 Memory=67108864 MemorySwap=67108864

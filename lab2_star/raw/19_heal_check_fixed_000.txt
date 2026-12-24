@@ -1,0 +1,8 @@
+=== heal_check start 2026-12-24T23:19:20+03:00 base=http://127.0.0.1:18099 duration=1.5s interval=0.5s ===
+#    time                     health     t_ms     notes      t_ms    
+1    2026-12-24T23:19:20      000        6        000        7       
+2    2026-12-24T23:19:21      000        8        000        7       
+3    2026-12-24T23:19:21      000        7        000        7       
+=== heal_check summary 2026-12-24T23:19:22+03:00 ===
+health: ok=0 fail=3
+notes:  ok=0 fail=3

@@ -1,0 +1,3 @@
+/lab2_star-backend-1 RestartCount=0 OOMKilled=false ExitCode=0 Status=running
+/lab2_star-db-1 RestartCount=0 OOMKilled=false ExitCode=0 Status=running
+/lab2_star-frontend-1 RestartCount=0 OOMKilled=false ExitCode=0 Status=running

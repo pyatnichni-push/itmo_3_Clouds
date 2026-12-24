@@ -1,0 +1,24 @@
+--- sample 1 2026-12-24T22:47:00+03:00 ---
+lab2_star-backend-1	62.48%	31.57MiB / 128MiB	24.66%
+lab2_star-db-1	84.36%	19.53MiB / 256MiB	7.63%
+lab2_star-frontend-1	6.70%	11.51MiB / 64MiB	17.99%
+--- sample 2 2026-12-24T22:47:02+03:00 ---
+lab2_star-backend-1	0.01%	30.72MiB / 128MiB	24.00%
+lab2_star-db-1	0.01%	18.74MiB / 256MiB	7.32%
+lab2_star-frontend-1	0.00%	10.81MiB / 64MiB	16.89%
+--- sample 3 2026-12-24T22:47:04+03:00 ---
+lab2_star-backend-1	0.01%	30.72MiB / 128MiB	24.00%
+lab2_star-db-1	0.01%	18.74MiB / 256MiB	7.32%
+lab2_star-frontend-1	0.00%	10.62MiB / 64MiB	16.59%
+--- sample 4 2026-12-24T22:47:06+03:00 ---
+lab2_star-backend-1	26.05%	30.96MiB / 128MiB	24.19%
+lab2_star-db-1	0.58%	18.85MiB / 256MiB	7.36%
+lab2_star-frontend-1	2.22%	11.49MiB / 64MiB	17.95%
+--- sample 5 2026-12-24T22:47:08+03:00 ---
+lab2_star-backend-1	0.01%	30.69MiB / 128MiB	23.98%
+lab2_star-db-1	0.01%	18.85MiB / 256MiB	7.36%
+lab2_star-frontend-1	0.00%	11.22MiB / 64MiB	17.54%
+--- sample 6 2026-12-24T22:47:10+03:00 ---
+lab2_star-backend-1	0.01%	30.6MiB / 128MiB	23.91%
+lab2_star-db-1	2.75%	19.2MiB / 256MiB	7.50%
+lab2_star-frontend-1	0.00%	10.78MiB / 64MiB	16.84%

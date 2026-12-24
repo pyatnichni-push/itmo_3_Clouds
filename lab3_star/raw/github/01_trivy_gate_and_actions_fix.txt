@@ -1,0 +1,48 @@
+Source: gh run view --log (public GitHub Actions runs)
+
+Run 51659825067  https://github.com/pyatnichni-push/itmo_3_Clouds/actions/runs/51659825067
+commit 16313c03  workflow lab3-star.yml  conclusion=failure
+[step: Set up Buildx / Trivy action resolution]
+##[error]Unable to resolve action `aquasecurity/setup-trivy@v0.2.1`, unable to find version `v0.2.1`
+
+Run 51660058822  https://github.com/pyatnichni-push/itmo_3_Clouds/actions/runs/51660058822
+commit cf696e30  base nginx:1.27-alpine (Alpine 3.21.3)
+Running Trivy with options (frontend image)
+ghcr.io/pyatnichni-push/itmo-clouds-frontend:cf696e30a87600024bb0b44f805e3f22c7cc9e2e (alpine 3.21.3)
+=====================================================================================================
+Total: 3 (CRITICAL: 3)
+┌─────────────┬─────────────────┬──────────┬────────┬───────────────────┬───────────────┬──────────────────────────────────────────────────────────┐
+│   Library   │  Vulnerability  │ Severity │ Status │ Installed Version │ Fixed Version │                          Title                           │
+├─────────────┼─────────────────┼──────────┼────────┼───────────────────┼───────────────┼──────────────────────────────────────────────────────────┤
+│ brotli-libs │ CVE-2026-111497 │ CRITICAL │ fixed  │ 1.1.0-r2          │ 1.1.1-r0      │ brotli: Out-of-Bounds Write in Google Brotli Decoder     │
+│             │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-111497              │
+├─────────────┼─────────────────┤          │        ├───────────────────┼───────────────┼──────────────────────────────────────────────────────────┤
+│ libcrypto3  │ CVE-2026-31789  │          │        │ 3.3.3-r0          │ 3.3.7-r0      │ openssl: OpenSSL: Heap buffer overflow on 32-bit systems │
+│             │                 │          │        │                   │               │ from large X.509 certificate...                          │
+│             │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-31789               │
+├─────────────┤                 │          │        │                   │               │                                                          │
+│ libssl3     │                 │          │        │                   │               │                                                          │
+│             │                 │          │        │                   │               │                                                          │
+│             │                 │          │        │                   │               │                                                          │
+└─────────────┴─────────────────┴──────────┴────────┴───────────────────┴───────────────┴──────────────────────────────────────────────────────────┘
+##[error]Process completed with exit code 1.
+
+Run 51660660052  https://github.com/pyatnichni-push/itmo_3_Clouds/actions/runs/51660660052
+commit 00add61d  base nginx:1.29-alpine (Alpine 3.23.4)
+Total: 1 (CRITICAL: 1)
+│ brotli-libs │ CVE-2026-111497 │ CRITICAL │ fixed  │ 1.2.0-r0          │ 1.2.1-r0      │ brotli: Out-of-Bounds Write in Google Brotli Decoder │
+##[error]Process completed with exit code 1.
+
+Jobs for runs above:
+run 51659825067:
+  lint-and-test: success
+  build-scan-push: failure
+  deploy-and-verify: skipped
+run 51660058822:
+  lint-and-test: success
+  build-scan-push: failure
+  deploy-and-verify: skipped
+run 51660660052:
+  lint-and-test: success
+  build-scan-push: failure
+  deploy-and-verify: skipped

@@ -1,0 +1,15 @@
+# date: 2026-12-24T22:33:55+03:00
+# target: https://tk-riverhouse.ru/definitely-not-existing-9f3a7c
+# command: curl -sS --max-time 20 -D - -o /dev/null 'https://tk-riverhouse.ru/definitely-not-existing-9f3a7c'
+HTTP/2 404 
+server: nginx/1.30.9
+date: Thu, 24 Dec 2026 19:33:56 GMT
+content-type: text/html; charset=utf-8
+x-powered-by: PHP/8.2.34
+expires: Wed, 17 Aug 2005 00:00:00 GMT
+cache-control: no-store, no-cache, must-revalidate, post-check=0, pre-check=0
+pragma: no-cache
+set-cookie: e35f168f417a0c31db953a378c3bc8c3=...; path=/; HttpOnly
+x-content-type-options: nosniff
+last-modified: Thu, 24 Dec 2026 19:33:56 GMT
+

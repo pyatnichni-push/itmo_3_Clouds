@@ -1,0 +1,12 @@
+# date: 2026-12-24T22:35:49+03:00
+# command: curl -sS --max-time 15 -D - 'https://tk-riverhouse.ru/administrator' (body limited to 500 bytes)
+HTTP/2 401 
+server: nginx/1.30.9
+date: Thu, 24 Dec 2026 19:35:53 GMT
+content-type: text/html; charset=iso-8859-1
+content-length: 12
+x-content-type-options: nosniff
+www-authenticate: Basic realm="Restricted Area"
+
+# body_bytes: 12
+Unauthorized

@@ -1,0 +1,43 @@
+# date: 2026-12-24T22:38:26+03:00
+# command: curl -sS --max-time 12 -D - 'https://tk-riverhouse.ru/README.txt' | head -c 1600
+HTTP/2 200 
+server: nginx/1.30.9
+date: Thu, 24 Dec 2026 19:38:31 GMT
+content-type: text/plain; charset=UTF-8
+content-length: 4930
+x-content-type-options: nosniff
+last-modified: Tue, 23 Sep 2025 18:56:14 GMT
+etag: "1342-63f7c7d7b6f80"
+accept-ranges: bytes
+strict-transport-security: max-age=31536000;
+
+# body_bytes: 4930
+Joomla! CMS™
+
+1- Overview
+	* This is a Joomla! 4.x installation/upgrade package.
+	* Joomla! Official site: https://www.joomla.org
+	* Joomla! 4.4 version history - https://docs.joomla.org/Special:MyLanguage/Joomla_4.4_version_history
+	* Detailed changes in the Changelog: https://github.com/joomla/joomla-cms/commits/4.4-dev
+
+2- What is Joomla?
+	* Joomla! is a Content Management System (CMS) which enables you to build websites and powerful online applications.
+	* It's a free and Open Source software, distributed under the GNU General Public License version 2 or later.
+	* This is a simple and powerful web server application and it requires a server with PHP and either MySQL or PostgreSQL to run.
+	You can find full technical requirements here: https://downloads.joomla.org/technical-requirements.
+
+3- Is Joomla! for you?
+	* Joomla! is the right solution for most content web projects: https://docs.joomla.org/Special:MyLanguage/Portal:Learn_More
+	* See Joomla's core features - https://www.joomla.org/core-features.html
+	* Try out our free hosting service: https://launch.joomla.org
+
+4- How to find a Joomla! translation?
+	* Repository of accredited language packs: https://downloads.joomla.or
+
+# command: curl -sS --max-time 12 'https://tk-riverhouse.ru/htaccess.txt' | head -c 1200
+# body_bytes: 
+
+
+# command: curl -sS --max-time 12 'https://tk-riverhouse.ru/web.config.txt' | head -c 1200
+# body_bytes: 
+

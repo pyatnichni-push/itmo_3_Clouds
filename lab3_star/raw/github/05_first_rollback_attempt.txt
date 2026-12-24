@@ -1,0 +1,19 @@
+Source: gh run view --log
+
+Run 51661831228 (workflow_dispatch on main)  https://github.com/pyatnichni-push/itmo_3_Clouds/actions/runs/51661831228
+inputs: target_tag=0493e7b6bd396942344e4d10460612f179bae768 bad_tag=cbb49a7775285138c039987c7190058b6b9a4b3c
+job rollback: success
+
+--- Run rollback script (target and optional bad tag) ---
+=== Step 1/2: deploying BAD version cbb49a7775285138c039987c7190058b6b9a4b3c ===
+BEFORE_ROLLBACK compose_up_rc=0 health_http_code=200 backend_running=yes
+WARN: bad version unexpectedly healthy; rolling back anyway
+=== Step 2/2: rolling back to target 0493e7b6bd396942344e4d10460612f179bae768 ===
+--- POST-ROLLBACK GET /api/health ---
+{"database":"ok","status":"ok"}
+--- POST-ROLLBACK GET /api/notes ---
+[{"id":1,"text":"rollback verification note"}]
+ROLLBACK_OK target_tag=0493e7b6bd396942344e4d10460612f179bae768 bad_tag=cbb49a7775285138c039987c7190058b6b9a4b3c
+ROLLBACK_TIME=23.03s
+
+Note: cbb49a77 broke only compose DB_HOST in the demo branch; rollback workflow uses main compose (DB_HOST=db), so the bad image itself was healthy. Final demo uses 2f75a33 (broken health query inside image).

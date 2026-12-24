@@ -1,0 +1,13 @@
+# date: 2026-12-24T22:36:17+03:00
+# command: curl -sS --max-time 15 -D - -o /dev/null 'https://tk-riverhouse.ru/api/'
+HTTP/2 404 
+server: nginx/1.30.9
+date: Thu, 24 Dec 2026 19:36:23 GMT
+content-type: application/vnd.api+json; charset=utf-8
+x-powered-by: JoomlaAPI/1.0
+expires: Wed, 17 Aug 2005 00:00:00 GMT
+cache-control: no-store, no-cache, must-revalidate, post-check=0, pre-check=0
+pragma: no-cache
+x-content-type-options: nosniff
+last-modified: Thu, 24 Dec 2026 19:36:23 GMT
+
