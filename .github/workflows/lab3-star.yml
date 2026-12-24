@@ -82,7 +82,7 @@ jobs:
           cache-to: type=gha,scope=frontend,mode=max
 
       - name: Scan backend image (Trivy, CRITICAL)
-        uses: aquasecurity/trivy-action@v0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: ${{ env.BACKEND_IMAGE }}
           format: 'table'
@@ -91,7 +91,7 @@ jobs:
           severity: 'CRITICAL'
 
       - name: Scan frontend image (Trivy, CRITICAL)
-        uses: aquasecurity/trivy-action@v0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: ${{ env.FRONTEND_IMAGE }}
           format: 'table'
