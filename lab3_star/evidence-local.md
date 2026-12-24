@@ -78,7 +78,7 @@ BACKEND_IMAGE=lab3-star-backend:local FRONTEND_IMAGE=lab3-star-frontend:local \
 - `GET /api/health` → `200`, `{"database":"ok","status":"ok"}` (`raw/05_health.log`)
 - `POST /api/notes` с `{"text":"локальная проверка lab3_star"}` → `201`, `{"id":1,"status":"ok",...}` (`raw/06_post_note.log`)
 - `GET /api/notes` → `200`, заметка `id=1` присутствует (`raw/07_get_notes.log`)
-- `HEAD /` (через `curl -I`) → `HTTP/1.1 200 OK`, `Server: nginx/1.27.5`, `Content-Type: text/html` (`raw/08_index_head.log`)
+- `HEAD /` (через `curl -I`) → `HTTP/1.1 200 OK`, `Server: nginx/1.27.5`, `Content-Type: text/html` (`raw/08_index_head.log`; это локальный прогон до обновления базы. В Actions Trivy нашёл 3 CRITICAL в старой Alpine 3.21.3 у `nginx:1.27-alpine`, поэтому база обновлена на `nginx:1.29-alpine` с Alpine 3.23.4)
 
 Скрин `screenshots/02_curl_notes_and_frontend.png`.
 
@@ -171,7 +171,7 @@ docker compose -p lab3_star -f lab3_star/docker-compose.yml down --remove-orphan
 ## Факты для README (техническая сводка)
 
 - Бэкенд: Flask (`flask==3.1.0`), `psycopg2-binary==2.9.12`, `python:3.13-slim`, non-root пользователь `appuser`, HEALTHCHECK на `/api/health` (проверка БД `SELECT 1`, 200/503 JSON).
-- Фронтенд: `nginx:1.27-alpine`, отдельный образ (`Dockerfile.frontend`), статика `index.html` + reverse proxy `/api` -> `backend:5000`; публикуется на `${FRONTEND_PORT:-18086}:80`.
+- Фронтенд: `nginx:1.29-alpine` (изначально был `1.27-alpine`, заменён после 3 CRITICAL от Trivy в старой Alpine 3.21.3), отдельный образ (`Dockerfile.frontend`), статика `index.html` + reverse proxy `/api` -> `backend:5000`; публикуется на `${FRONTEND_PORT:-18086}:80`.
 - БД: `postgres:16-alpine`, healthcheck `pg_isready`, volume `pgdata`.
 - Образы версионируются только SHA-тегами: `ghcr.io/pyatnichni-push/itmo-clouds-backend:<sha>` и `ghcr.io/pyatnichni-push/itmo-clouds-frontend:<sha>`; `latest` не используется.
 - Workflow `lab3-star.yml`: `lint-and-test` -> `build-scan-push` (buildx + GHA cache scope `backend`/`frontend`, Trivy CRITICAL `exit-code: 1`, `ignore-unfixed: true`, push только после успешного скана) -> `deploy-and-verify` (pull + `up -d --no-build --wait`, curl, логи при падении, teardown).
