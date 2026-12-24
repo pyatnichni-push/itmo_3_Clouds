@@ -1,0 +1,4 @@
+=== Step 1/2: deploying BAD version missing-bad-tag ===
+ERROR: bad version image is not available locally: lab3-star-backend:missing-bad-tag
+ERROR: bad version image is not available locally: lab3-star-frontend:missing-bad-tag
+ERROR: cannot deploy bad version (image missing); aborting before rollback.

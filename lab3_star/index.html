@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Notes App (Lab 3*)</title>
+    <style>
+        body { font-family: sans-serif; max-width: 600px; margin: 40px auto; }
+        input { padding: 8px; width: 70%; }
+        button { padding: 8px 16px; }
+        li { margin: 6px 0; }
+        #error { color: #b00020; }
+    </style>
+</head>
+<body>
+    <h1>Мои заметки (версионируемый деплой)</h1>
+    <input id="noteInput" type="text" placeholder="Введите заметку...">
+    <button onclick="addNote()">Добавить</button>
+    <p id="error"></p>
+    <ul id="notesList"></ul>
+
+    <script>
+        const errorBox = document.getElementById('error');
+
+        async function loadNotes() {
+            errorBox.textContent = '';
+            try {
+                const res = await fetch('/api/notes');
+                if (!res.ok) {
+                    throw new Error('HTTP ' + res.status);
+                }
+                const notes = await res.json();
+                const list = document.getElementById('notesList');
+                list.innerHTML = '';
+                notes.forEach(n => {
+                    const li = document.createElement('li');
+                    li.textContent = n.text;
+                    list.appendChild(li);
+                });
+            } catch (err) {
+                errorBox.textContent = 'Не удалось загрузить заметки: ' + err.message;
+            }
+        }
+
+        async function addNote() {
+            const input = document.getElementById('noteInput');
+            const text = input.value.trim();
+            if (!text) return;
+            errorBox.textContent = '';
+            try {
+                const res = await fetch('/api/notes', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ text })
+                });
+                if (!res.ok) {
+                    throw new Error('HTTP ' + res.status);
+                }
+                input.value = '';
+                loadNotes();
+            } catch (err) {
+                errorBox.textContent = 'Не удалось добавить заметку: ' + err.message;
+            }
+        }
+
+        loadNotes();
+    </script>
+</body>
+</html>

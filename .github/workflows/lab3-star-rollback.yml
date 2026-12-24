@@ -1,0 +1,65 @@
+name: Lab 3* Rollback (manual dispatch)
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_tag:
+        description: 'Image tag (SHA) of the known-good version to roll back to'
+        required: true
+        type: string
+      bad_tag:
+        description: 'Optional broken image tag to deploy first (break -> rollback demo)'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: read
+  packages: read
+
+concurrency:
+  group: lab3-star-rollback
+  cancel-in-progress: false
+
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+    env:
+      COMPOSE_PROJECT_NAME: lab3_star
+      FRONTEND_PORT: '18086'
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Run rollback script (target and optional bad tag)
+        env:
+          TARGET_TAG: ${{ inputs.target_tag }}
+          BAD_TAG: ${{ inputs.bad_tag }}
+        run: |
+          chmod +x lab3_star/scripts/rollback.sh
+          bash lab3_star/scripts/rollback.sh "${TARGET_TAG}" "${BAD_TAG}"
+
+      - name: Post-rollback live API check
+        run: |
+          curl -fsS "http://localhost:${FRONTEND_PORT}/api/health"
+          echo
+          curl -fsS "http://localhost:${FRONTEND_PORT}/api/notes"
+          echo
+          echo "ROLLBACK_LIVE_CHECK_OK"
+
+      - name: Dump compose logs on failure
+        if: failure()
+        run: |
+          docker compose -p lab3_star -f lab3_star/docker-compose.yml ps || true
+          docker compose -p lab3_star -f lab3_star/docker-compose.yml logs --no-color || true
+
+      - name: Tear down stack
+        if: always()
+        run: docker compose -p lab3_star -f lab3_star/docker-compose.yml down --remove-orphans || true

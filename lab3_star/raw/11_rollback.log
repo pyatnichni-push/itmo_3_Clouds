@@ -1,0 +1,58 @@
+=== Step 1/2: deploying BAD version bad ===
+ Network lab3_star_frontend_net Creating 
+ Network lab3_star_frontend_net Created 
+ Network lab3_star_backend_net Creating 
+ Network lab3_star_backend_net Created 
+ Container lab3_star-db-1 Creating 
+ Container lab3_star-db-1 Created 
+ Container lab3_star-backend-1 Creating 
+ Container lab3_star-backend-1 Created 
+ Container lab3_star-frontend-1 Creating 
+ Container lab3_star-frontend-1 Created 
+ Container lab3_star-db-1 Starting 
+ Container lab3_star-db-1 Started 
+ Container lab3_star-db-1 Waiting 
+ Container lab3_star-db-1 Healthy 
+ Container lab3_star-backend-1 Starting 
+ Container lab3_star-backend-1 Started 
+ Container lab3_star-backend-1 Waiting 
+ Container lab3_star-backend-1 Error dependency backend failed to start
+timeout waiting for dependencies
+BEFORE_ROLLBACK compose_up_rc=1 health_http_code=000 backend_running=yes
+NAME                  IMAGE                   COMMAND                  SERVICE   CREATED          STATUS                             PORTS
+lab3_star-backend-1   lab3-star-backend:bad   "python app.py"          backend   26 seconds ago   Up 20 seconds (health: starting)   5000/tcp
+lab3_star-db-1        postgres:16-alpine      "docker-entrypoint.s…"   db        26 seconds ago   Up 26 seconds (healthy)            5432/tcp
+CONFIRMED: bad version is deployed but unhealthy (health_http_code=000, compose_up_rc=1)
+=== Step 2/2: rolling back to target good ===
+Skipping docker compose pull (PULL_IMAGES=0)
+ Container lab3_star-db-1 Running 
+ Container lab3_star-backend-1 Recreate 
+ Container lab3_star-backend-1 Recreated 
+ Container lab3_star-frontend-1 Recreate 
+ Container lab3_star-frontend-1 Recreated 
+ Container lab3_star-db-1 Waiting 
+ Container lab3_star-db-1 Healthy 
+ Container lab3_star-backend-1 Starting 
+ Container lab3_star-backend-1 Started 
+ Container lab3_star-backend-1 Waiting 
+ Container lab3_star-backend-1 Healthy 
+ Container lab3_star-frontend-1 Starting 
+ Container lab3_star-frontend-1 Started 
+ Container lab3_star-db-1 Waiting 
+ Container lab3_star-backend-1 Waiting 
+ Container lab3_star-frontend-1 Waiting 
+ Container lab3_star-backend-1 Healthy 
+ Container lab3_star-db-1 Healthy 
+ Container lab3_star-frontend-1 Healthy 
+--- POST-ROLLBACK GET /api/health ---
+{"database":"ok","status":"ok"}
+
+--- POST-ROLLBACK GET /api/notes ---
+[{"id":3,"text":"rollback verification note"},{"id":2,"text":"rollback verification note"},{"id":1,"text":"\u043b\u043e\u043a\u0430\u043b\u044c\u043d\u0430\u044f \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 lab3_star"}]
+
+NAME                   IMAGE                     COMMAND                  SERVICE    CREATED          STATUS                    PORTS
+lab3_star-backend-1    lab3-star-backend:good    "python app.py"          backend    23 seconds ago   Up 11 seconds (healthy)   5000/tcp
+lab3_star-db-1         postgres:16-alpine        "docker-entrypoint.s…"   db         49 seconds ago   Up 48 seconds (healthy)   5432/tcp
+lab3_star-frontend-1   lab3-star-frontend:good   "/docker-entrypoint.…"   frontend   12 seconds ago   Up 5 seconds (healthy)    0.0.0.0:18086->80/tcp, [::]:18086->80/tcp
+ROLLBACK_OK target_tag=good bad_tag=bad
+ROLLBACK_TIME=22.58s

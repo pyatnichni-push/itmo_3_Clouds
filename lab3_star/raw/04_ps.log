@@ -1,0 +1,4 @@
+NAME                   IMAGE                      COMMAND                  SERVICE    CREATED          STATUS                    PORTS
+lab3_star-backend-1    lab3-star-backend:local    "python app.py"          backend    17 seconds ago   Up 11 seconds (healthy)   5000/tcp
+lab3_star-db-1         postgres:16-alpine         "docker-entrypoint.s…"   db         18 seconds ago   Up 17 seconds (healthy)   5432/tcp
+lab3_star-frontend-1   lab3-star-frontend:local   "/docker-entrypoint.…"   frontend   17 seconds ago   Up 5 seconds (healthy)    0.0.0.0:18086->80/tcp, [::]:18086->80/tcp

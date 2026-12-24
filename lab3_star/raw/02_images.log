@@ -1,0 +1,5 @@
+lab3-star-frontend:local	48.2MB	a784679a34b7
+lab3-star-backend:local	135MB	5f96b8cf072b
+postgres:16-alpine	307MB	f67ed0fd7192
+python:3.13-slim	118MB	b2bb53ac7b6f
+mirror.gcr.io/library/python:3.13-slim	118MB	b2bb53ac7b6f

@@ -1,0 +1,161 @@
+name: Lab 3* CI/CD (versioned build, scan, deploy)
+
+on:
+  push:
+    branches:
+      - main
+      - lab3-star-demo
+    paths:
+      - 'lab3_star/**'
+      - '.github/workflows/lab3-star.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lab3-star-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  BACKEND_IMAGE: "ghcr.io/pyatnichni-push/itmo-clouds-backend:${{ github.sha }}"
+  FRONTEND_IMAGE: "ghcr.io/pyatnichni-push/itmo-clouds-frontend:${{ github.sha }}"
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: 'pip'
+          cache-dependency-path: 'lab3_star/requirements.txt'
+
+      - name: Install dependencies
+        run: pip install flake8 pytest -r lab3_star/requirements.txt
+
+      - name: Run linter (flake8)
+        run: flake8 lab3_star/app.py lab3_star/test_app.py --max-line-length=120
+
+      - name: Run unit tests (pytest)
+        env:
+          PYTHONPATH: lab3_star
+        run: pytest -q lab3_star/test_app.py
+
+  build-scan-push:
+    needs: lint-and-test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build backend image (local, not pushed yet)
+        uses: docker/build-push-action@v6
+        with:
+          context: ./lab3_star
+          file: ./lab3_star/Dockerfile
+          load: true
+          push: false
+          tags: ${{ env.BACKEND_IMAGE }}
+          cache-from: type=gha,scope=backend
+          cache-to: type=gha,scope=backend,mode=max
+
+      - name: Build frontend image (local, not pushed yet)
+        uses: docker/build-push-action@v6
+        with:
+          context: ./lab3_star
+          file: ./lab3_star/Dockerfile.frontend
+          load: true
+          push: false
+          tags: ${{ env.FRONTEND_IMAGE }}
+          cache-from: type=gha,scope=frontend
+          cache-to: type=gha,scope=frontend,mode=max
+
+      - name: Scan backend image (Trivy, CRITICAL)
+        uses: aquasecurity/trivy-action@v0.28.0
+        with:
+          image-ref: ${{ env.BACKEND_IMAGE }}
+          format: 'table'
+          exit-code: '1'
+          ignore-unfixed: true
+          severity: 'CRITICAL'
+
+      - name: Scan frontend image (Trivy, CRITICAL)
+        uses: aquasecurity/trivy-action@v0.28.0
+        with:
+          image-ref: ${{ env.FRONTEND_IMAGE }}
+          format: 'table'
+          exit-code: '1'
+          ignore-unfixed: true
+          severity: 'CRITICAL'
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Push versioned images (SHA tags only, no latest)
+        run: |
+          docker push "${BACKEND_IMAGE}"
+          docker push "${FRONTEND_IMAGE}"
+          echo "Pushed ${BACKEND_IMAGE} and ${FRONTEND_IMAGE}"
+
+  deploy-and-verify:
+    needs: build-scan-push
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+    env:
+      COMPOSE_PROJECT_NAME: lab3_star
+      FRONTEND_PORT: '18086'
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Deploy versioned stack and verify API
+        run: |
+          chmod +x lab3_star/scripts/deploy.sh
+          bash lab3_star/scripts/deploy.sh "${{ github.sha }}"
+
+      - name: Live API check through frontend
+        run: |
+          curl -fsS "http://localhost:${FRONTEND_PORT}/api/health"
+          echo
+          curl -fsS "http://localhost:${FRONTEND_PORT}/api/notes"
+          echo
+          curl -fsS -X POST -H 'Content-Type: application/json' \
+            -d '{"text":"workflow live check"}' \
+            "http://localhost:${FRONTEND_PORT}/api/notes"
+          echo
+          curl -fsS "http://localhost:${FRONTEND_PORT}/api/notes"
+          echo
+
+      - name: Dump compose logs on failure
+        if: failure()
+        run: |
+          docker compose -p lab3_star -f lab3_star/docker-compose.yml ps || true
+          docker compose -p lab3_star -f lab3_star/docker-compose.yml logs --no-color || true
+
+      - name: Tear down stack
+        if: always()
+        run: docker compose -p lab3_star -f lab3_star/docker-compose.yml down --remove-orphans || true
