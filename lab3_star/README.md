@@ -2,7 +2,7 @@
 
 ## Что нужно было сделать
 
-Собрать CI/CD, в котором каждая версия приложения — это конкретный SHA-коммит, а не безымянный `latest`: образы собираются и пушатся в реестр, проверяются сканером, деплоятся на GitHub-hosted runner, а если релиз оказался битым — откатываются одной джобой или командой с замером времени. И всё это должно быть не на словах, а с живым сломанным релизом и реальным откатом.
+Собрать CI/CD, в котором каждая версия приложения — это конкретный SHA-коммит, а не безымянный `latest`: образы собираются и пушатся в реестр, проверяются сканером, деплоятся на GitHub-hosted runner, а если релиз оказался битым — откатываются одной джобой или командой с замером времени. И всё это нужно показать на живом сломанном релизе и реальном откате.
 
 ## Что я собрал
 
@@ -75,7 +75,7 @@ SKIP_PULL=1 BAD_WAIT_TIMEOUT=20 \
   bash lab3_star/scripts/rollback.sh good bad
 ```
 
-Плохой образ отвечал 503 на healthcheck, поэтому `compose up --wait` падал, а скрипт честно печатал:
+Плохой образ отвечал 503 на healthcheck, поэтому `compose up --wait` падал, а скрипт печатал:
 
 ```text
 BEFORE_ROLLBACK compose_up_rc=1 health_http_code=000 backend_running=yes
@@ -104,7 +104,7 @@ libcrypto3         CVE-2026-31789   CRITICAL  3.3.3-r0 → 3.3.7-r0
 libssl3            (та же CVE-2026-31789 в таблице Trivy)
 ```
 
-Пуш при этом не выполнялся, `deploy-and-verify` был пропущен — гейт сработал ровно так, как задумано. Перешёл на `nginx:1.29-alpine` (Alpine 3.23.4), но там остался ещё один CRITICAL:
+Пуш при этом не выполнялся, `deploy-and-verify` был пропущен — гейт сработал как задумано. Перешёл на `nginx:1.29-alpine` (Alpine 3.23.4), но там остался ещё один CRITICAL:
 
 ```text
 Total: 1 (CRITICAL: 1)
@@ -147,7 +147,7 @@ DEPLOY_OK backend=ghcr.io/...-backend:0493e7b6... frontend=ghcr.io/...-frontend:
 
 ## Осознанно сломанный релиз и откат
 
-Тут я наступил на грабли, о которых стоит рассказать честно. Сначала я сломал в демо-ветке `lab3-star-demo` только `DB_HOST: wrong-db` в compose (коммит `cbb49a77`). CI ожидаемо упал на деплое (`dependency failed to start: container lab3_star-backend-1 is unhealthy`), но когда я запустил откат с `bad_tag=cbb49a77`, скрипт напечатал:
+Тут я наступил на грабли. Сначала я сломал в демо-ветке `lab3-star-demo` только `DB_HOST: wrong-db` в compose (коммит `cbb49a77`). CI ожидаемо упал на деплое (`dependency failed to start: container lab3_star-backend-1 is unhealthy`), но когда я запустил откат с `bad_tag=cbb49a77`, скрипт напечатал:
 
 ```text
 BEFORE_ROLLBACK compose_up_rc=0 health_http_code=200 backend_running=yes
@@ -201,7 +201,7 @@ ROLLBACK_OK target_tag=0493e7b6bd396942344e4d10460612f179bae768 bad_tag=2f75a333
 ROLLBACK_TIME=23.49s
 ```
 
-Отдельный шаг `Post-rollback live API check` ещё раз дёрнул `/api/health` и `/api/notes` через frontend и напечатал `ROLLBACK_LIVE_CHECK_OK`. Здесь `23.49s` — это честный таймер от переключения на target до конца проверок, включая реальный `docker compose pull` обоих target-образов из GHCR, пересоздание контейнеров, ожидание health и проверку сохранения заметки. Локально с `SKIP_PULL=1` было `22.58s`.
+Отдельный шаг `Post-rollback live API check` ещё раз дёрнул `/api/health` и `/api/notes` через frontend и напечатал `ROLLBACK_LIVE_CHECK_OK`. `23.49s` — таймер от переключения на target до конца проверок, включая реальный `docker compose pull` обоих target-образов из GHCR, пересоздание контейнеров, ожидание health и проверку сохранения заметки. Локально с `SKIP_PULL=1` было `22.58s`.
 
 ![GitHub Actions: откат с 503 на 200](screenshots/06_github_rollback_bad_to_good.png)
 

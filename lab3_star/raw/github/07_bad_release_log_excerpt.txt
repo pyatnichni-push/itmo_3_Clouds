@@ -1,0 +1,5 @@
+2026-12-24T20:34:24.0979591Z Pushed ghcr.io/pyatnichni-push/itmo-clouds-backend:2f75a333a0eca34ac8ad70c741636c5883373f97 and ghcr.io/pyatnichni-push/itmo-clouds-frontend:2f75a333a0eca34ac8ad70c741636c5883373f97
+2026-12-24T20:35:06.4398158Z === Deploying lab3_star ===
+2026-12-24T20:35:40.8016087Z dependency failed to start: container lab3_star-backend-1 is unhealthy
+2026-12-24T20:35:40.8057791Z ##[error]Process completed with exit code 1.
+2026-12-24T20:35:41.0021123Z backend-1  | psycopg2.OperationalError: could not translate host name "wrong-db" to address: Temporary failure in name resolution

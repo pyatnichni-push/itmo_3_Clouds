@@ -47,7 +47,7 @@ bash -n lab3_star/scripts/rollback.sh
 
 ## Реальная локальная Docker-проверка (выполнена после завершения замеров lab2*)
 
-Все логи — в `lab3_star/raw/` (сырой вывод команд), читаемые скрины — в `lab3_star/screenshots/`.
+Все логи — в `lab3_star/raw/` (сырой вывод команд), скрины — в `lab3_star/screenshots/`. PNG собираются скриптом `scripts/render_png.py`: фрагмент терминальной сессии с приглашением shell и реальным выводом (локальные 01–05 — из `raw/*.log`, GitHub 06–08 — из timestamped-выдержек `raw/github/`).
 
 ### Сборка и размеры образов
 

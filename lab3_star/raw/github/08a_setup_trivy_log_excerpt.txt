@@ -1,0 +1,1 @@
+2026-12-24T20:16:27.1370363Z ##[error]Unable to resolve action `aquasecurity/setup-trivy@v0.2.1`, unable to find version `v0.2.1`

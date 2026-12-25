@@ -1,28 +1,25 @@
-# source: raw/05_ffuf_paths.json (summary generated without hardcoded timestamp)
-# command: ffuf -noninteractive -w scripts/wordlist_paths.txt -u https://tk-riverhouse.ru/FUZZ -e .bak,.old,.zip,.txt -t 2 -rate 3 -timeout 10 -mc all -fc 404 -of json -o raw/05_ffuf_paths.json
-# requests_sent: 195 (39 words x 5 variants) | filtered 404 | matches: 21
-# status | size | words | lines | url | redirect
-200 | 18092 | 3133 | 340 | https://tk-riverhouse.ru/LICENSE.txt | 
-200 | 4930 | 478 | 75 | https://tk-riverhouse.ru/README.txt | 
-200 | 6899 | 888 | 173 | https://tk-riverhouse.ru/htaccess.txt | 
-200 | 829 | 82 | 32 | https://tk-riverhouse.ru/robots.txt | 
-200 | 2974 | 836 | 51 | https://tk-riverhouse.ru/web.config.txt | 
-301 | 236 | 14 | 8 | https://tk-riverhouse.ru/api | http://tk-riverhouse.ru/api/
-301 | 238 | 14 | 8 | https://tk-riverhouse.ru/cache | http://tk-riverhouse.ru/cache/
-301 | 243 | 14 | 8 | https://tk-riverhouse.ru/components | http://tk-riverhouse.ru/components/
-301 | 239 | 14 | 8 | https://tk-riverhouse.ru/images | http://tk-riverhouse.ru/images/
-301 | 238 | 14 | 8 | https://tk-riverhouse.ru/media | http://tk-riverhouse.ru/media/
-301 | 240 | 14 | 8 | https://tk-riverhouse.ru/modules | http://tk-riverhouse.ru/modules/
-301 | 240 | 14 | 8 | https://tk-riverhouse.ru/plugins | http://tk-riverhouse.ru/plugins/
-301 | 242 | 14 | 8 | https://tk-riverhouse.ru/templates | http://tk-riverhouse.ru/templates/
-301 | 236 | 14 | 8 | https://tk-riverhouse.ru/tmp | http://tk-riverhouse.ru/tmp/
-303 | 0 | 1 | 1 | https://tk-riverhouse.ru/login | https://tk-riverhouse.ru/login
-401 | 12 | 1 | 1 | https://tk-riverhouse.ru/administrator | 
-403 | 219 | 15 | 9 | https://tk-riverhouse.ru/configuration.php | 
-403 | 210 | 15 | 9 | https://tk-riverhouse.ru/info.php | 
-403 | 213 | 15 | 9 | https://tk-riverhouse.ru/phpinfo.php | 
-403 | 215 | 15 | 9 | https://tk-riverhouse.ru/server-status | 
-403 | 213 | 15 | 9 | https://tk-riverhouse.ru/sitemap.xml | 
+status   size  words  lines  url                                         redirect
+200     18092   3133    340  https://tk-riverhouse.ru/LICENSE.txt
+200      4930    478     75  https://tk-riverhouse.ru/README.txt
+200      6899    888    173  https://tk-riverhouse.ru/htaccess.txt
+200       829     82     32  https://tk-riverhouse.ru/robots.txt
+200      2974    836     51  https://tk-riverhouse.ru/web.config.txt
+301       236     14      8  https://tk-riverhouse.ru/api                http://tk-riverhouse.ru/api/
+301       238     14      8  https://tk-riverhouse.ru/cache              http://tk-riverhouse.ru/cache/
+301       243     14      8  https://tk-riverhouse.ru/components         http://tk-riverhouse.ru/components/
+301       239     14      8  https://tk-riverhouse.ru/images             http://tk-riverhouse.ru/images/
+301       238     14      8  https://tk-riverhouse.ru/media              http://tk-riverhouse.ru/media/
+301       240     14      8  https://tk-riverhouse.ru/modules            http://tk-riverhouse.ru/modules/
+301       240     14      8  https://tk-riverhouse.ru/plugins            http://tk-riverhouse.ru/plugins/
+301       242     14      8  https://tk-riverhouse.ru/templates          http://tk-riverhouse.ru/templates/
+301       236     14      8  https://tk-riverhouse.ru/tmp                http://tk-riverhouse.ru/tmp/
+303         0      1      1  https://tk-riverhouse.ru/login              https://tk-riverhouse.ru/login
+401        12      1      1  https://tk-riverhouse.ru/administrator
+403       219     15      9  https://tk-riverhouse.ru/configuration.php
+403       210     15      9  https://tk-riverhouse.ru/info.php
+403       213     15      9  https://tk-riverhouse.ru/phpinfo.php
+403       215     15      9  https://tk-riverhouse.ru/server-status
+403       213     15      9  https://tk-riverhouse.ru/sitemap.xml
 
-# status counts: {200: 5, 301: 9, 303: 1, 401: 1, 403: 5}
-# all other 174 requests returned 404 and were filtered; no .env/.git/backup/archive hits
+21 matches of 195 requests (39 words x 5 variants), 174 x 404 filtered
+status counts: {200: 5, 301: 9, 303: 1, 401: 1, 403: 5}

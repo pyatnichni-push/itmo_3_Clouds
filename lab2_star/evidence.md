@@ -34,9 +34,9 @@ client --> frontend (nginx:alpine, 18085:80) --frontend_net--> backend (Flask, p
 | `lab2_star/scripts/heal_experiment.sh` | оркестрация эксперимента: heal_check в фоне → через N сек `docker exec -u postgres lab2_star-db-1 pg_ctl -D /var/lib/postgresql/data -m immediate stop` (имитация падения postgres внутри контейнера) → снимки `docker compose ps`/`docker inspect`/логов. |
 | `lab2_star/scripts/load_test.py` | нагрузочный тест только на стандартной библиотеке: `--url`, `-n`, `-c`, `--method GET|POST`, `--text-size`, `--timeout`; вывод — распределение статусов, transport errors, avg/p50/p95/p99/max задержки, RPS. |
 | `lab2_star/scripts/cgroup_stats.sh` | по контейнерам lab2_star печатает `docker inspect` (RestartCount, OOMKilled, NanoCpus, Memory, MemorySwap), cgroup v2 `cpu.max`, `cpu.stat` (`nr_periods`, `nr_throttled`, `throttled_usec`), `memory.max/current/peak/events` и `docker stats --no-stream`. |
-| `lab2_star/scripts/render_png.py` | рендер реального текста из `raw/*.txt` в PNG (Pillow, тёмный фон, моноширинный шрифт 0xProto Nerd Font Mono, заголовок с командой). |
+| `lab2_star/scripts/render_png.py` | собирает PNG-скриншоты из реальных логов `raw/*.txt` в виде фрагментов терминальной сессии (Pillow, Liberation Mono, приглашение shell с командой и реальный вывод; служебные метки `--- sample N ---` и поясняющие заголовки в кадр не попадают). |
 | `lab2_star/raw/` | сырые выводы всех команд (см. ниже). |
-| `lab2_star/screenshots/` | PNG, отрендеренные из `raw/` (см. ниже). |
+| `lab2_star/screenshots/` | PNG-скриншоты, собранные из `raw/` скриптом `scripts/render_png.py` (см. ниже). |
 
 ## Ключевые команды
 
@@ -75,8 +75,8 @@ docker stats --no-stream --format '{{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}\t{{.Me
 # вернуться к стабильному стеку
 docker compose -p lab2_star down && docker compose -p lab2_star up -d --wait
 
-# рендер скринов из реальных логов
-scripts/render_png.py --title "..." --input raw/screen_07.txt --output screenshots/07_stable_limits_cgroup.png
+# собрать все PNG-скриншоты из реальных логов raw/ (терминальные сессии)
+python3 scripts/render_png.py
 ```
 
 ## Самовосстановление
@@ -174,10 +174,10 @@ Frontend на 0.5 CPU: в финальном прогоне и большинс�
   - `04_self_healing_restart_recovery.png` ← `raw/final_heal_inspect_before.txt`, `..._crash.txt`, `..._ps_after.txt`, `..._inspect_after.txt`, `..._db_logs.txt`
   - `05_db_down_503_json.png` ← `raw/18_503_check.txt`
   - `06_stable_load_results.png` ← `raw/final_load_get.txt`, `raw/final_load_post.txt`, `raw/final_stats_*.txt`
-  - `07_stable_limits_cgroup.png` ← `raw/final_clean_inspect.txt`, `raw/final_cgroup_after.txt`
+  - `07_stable_limits_cgroup.png` ← `raw/final_cgroup_after.txt`
   - `08_tight_load_throttling.png` ← `raw/09_cgroup_tight_before.txt`, `raw/09_load_tight_get.txt`, `raw/09_cgroup_tight_after_get.txt`
   - `09_tight_oom_restart.png` ← `raw/11_load_tight_oom.txt`, `raw/12_load_tight_oom.txt`, `raw/12_events_tight_oom.txt`, `raw/12_tight_oom_inspect.txt`, `raw/11_tight_oom_watch.txt`
-  - `10_tight_32m_not_starting.png` ← `raw/08_tight_ps_initial.txt`, `raw/08_tight_inspect_initial.txt`, `raw/08_tight_backend_32m_failed_inspect.txt`
+  - `10_tight_32m_not_starting.png` ← `raw/08_tight_up.txt`, `raw/08_tight_ps_initial.txt`, `raw/08_tight_inspect_initial.txt`, `raw/08_tight_backend_32m_failed_inspect.txt`
   - `11_tight_vs_stable_summary.png` ← `raw/summary_table.txt`
 
 ## Финальное состояние стека

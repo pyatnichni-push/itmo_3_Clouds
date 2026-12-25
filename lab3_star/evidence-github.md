@@ -4,7 +4,7 @@
 Runner: GitHub-hosted `ubuntu-latest` (в логах — Ubuntu 26.04.1, образ `ubuntu-26.04`).
 Registry: GHCR, `ghcr.io/pyatnichni-push/itmo-clouds-backend` и `ghcr.io/pyatnichni-push/itmo-clouds-frontend`.
 
-Сырые выдержки из логов Actions лежат в `raw/github/` (полные логи доступны по ссылкам на запуски), читаемые скрины — в `screenshots/06`–`08`.
+Сырые выдержки из логов Actions лежат в `raw/github/` (полные логи доступны по ссылкам на запуски), скрины — в `screenshots/06`–`08`. Они собраны `scripts/render_png.py` из timestamped-выдержек `raw/github/06_rollback_log_excerpt.txt`, `07_bad_release_log_excerpt.txt`, `08a_setup_trivy_log_excerpt.txt`, `08b_trivy_127_log_excerpt.txt`, `08c_trivy_129_log_excerpt.txt` (строки получены из логов `gh run view --log | grep ... | cut -f3-`).
 
 ## Сводка запусков
 

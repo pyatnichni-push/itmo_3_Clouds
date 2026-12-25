@@ -1,0 +1,6 @@
+2026-12-24T20:18:48.6538223Z ghcr.io/pyatnichni-push/itmo-clouds-frontend:cf696e30a87600024bb0b44f805e3f22c7cc9e2e (alpine 3.21.3)
+2026-12-24T20:18:48.6539429Z Total: 3 (CRITICAL: 3)
+2026-12-24T20:18:48.6544085Z │ brotli-libs │ CVE-2026-111497 │ CRITICAL │ fixed  │ 1.1.0-r2          │ 1.1.1-r0      │ brotli: Out-of-Bounds Write in Google Brotli Decoder     │
+2026-12-24T20:18:48.6547699Z │ libcrypto3  │ CVE-2026-31789  │          │        │ 3.3.3-r0          │ 3.3.7-r0      │ openssl: OpenSSL: Heap buffer overflow on 32-bit systems │
+2026-12-24T20:18:48.6551304Z │ libssl3     │                 │          │        │                   │               │                                                          │
+2026-12-24T20:18:48.6577763Z ##[error]Process completed with exit code 1.

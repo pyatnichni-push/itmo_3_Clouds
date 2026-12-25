@@ -104,16 +104,6 @@ done | tee raw/12_path_traversal.txt
 # 8. Capture the 400 traversal rejection page and retry /etc/passwd once
 curl -sS --path-as-is --max-time 15 -D - "$TARGET/../../../../etc/passwd" | head -c 700 | tee -a raw/13_retries_and_400.txt
 
-# 9. PNG screenshots rendered strictly from the real raw logs
-python3 scripts/render_text_png.py --in raw/01_headers_root.txt --out screenshots/01_headers_root.png --title 'Проверка 1: HTTP-заголовки корня /' --width 120
-python3 scripts/render_text_png.py --in raw/02_options_root.txt --out screenshots/02_options_root.png --title 'Проверка 1: метод OPTIONS /' --width 120
-python3 scripts/render_text_png.py --in raw/04_baseline_404_headers.txt --out screenshots/02b_baseline_404.png --title 'Проверка 1: baseline 404 (несуществующий путь)' --width 120
-python3 scripts/render_text_png.py --in raw/05_ffuf_summary.txt --out screenshots/03_ffuf_paths.png --title 'ffuf: скрытые пути и файлы (39 слов x 5 вариантов, rate 3)' --width 138
-python3 scripts/render_text_png.py --in raw/09_service_files.txt --out screenshots/04_service_files.png --title 'Проверка 3: служебные файлы и резервные копии' --width 132
-python3 scripts/render_text_png.py --in raw/10_public_joomla_files.txt --out screenshots/05_public_joomla_files.png --title 'Проверка 3: публичные файлы Joomla (README.txt и др.)' --width 132
-python3 scripts/render_text_png.py --in raw/14_public_files_retry.txt --out screenshots/05b_public_htaccess_webconfig.png --title 'Проверка 3: htaccess.txt и web.config.txt (200, публичные шаблоны)' --width 132
-python3 scripts/render_text_png.py --in raw/06_administrator_401.txt --out screenshots/06_administrator_401.png --title 'Проверка 2: /administrator (401 Basic Auth, без подбора)' --width 120
-python3 scripts/render_text_png.py --in raw/07_login_303.txt --out screenshots/06b_login_303.png --title 'Проверка 2: /login (303 Location на себя)' --width 120
-python3 scripts/render_text_png.py --in raw/08_api_https_to_http_redirect.txt --out screenshots/07_api_https_to_http.png --title 'Проверка 1: HTTPS /api -> HTTP /api/ (downgrade)' --width 120
-python3 scripts/render_text_png.py --in raw/12_path_traversal.txt --out screenshots/08_path_traversal.png --title 'Проверка 4: path traversal (curl --path-as-is)' --width 144
-python3 scripts/render_text_png.py --in raw/13_retries_and_400.txt --out screenshots/09_traversal_retry_400.png --title 'Проверка 4: повтор /etc/passwd, 400 Bad Request, HTTP /api/' --width 132
+# 9. PNG screenshots: terminal-style frames built from the real raw logs
+# (prompt with the command + real output; service comments like '# date' are not drawn)
+python3 scripts/render_text_png.py

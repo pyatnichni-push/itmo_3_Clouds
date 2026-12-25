@@ -7,21 +7,20 @@ from pathlib import Path
 path = Path("raw/05_ffuf_paths.json")
 data = json.loads(path.read_text(encoding="utf-8"))
 results = data["results"]
+rows = sorted(results, key=lambda x: (x["status"], x["url"]))
 
-print("# source: raw/05_ffuf_paths.json (summary generated without hardcoded timestamp)")
-print(
-    "# command: ffuf -noninteractive -w scripts/wordlist_paths.txt "
-    "-u https://tk-riverhouse.ru/FUZZ -e .bak,.old,.zip,.txt "
-    "-t 2 -rate 3 -timeout 10 -mc all -fc 404 "
-    "-of json -o raw/05_ffuf_paths.json"
-)
-print(f"# requests_sent: 195 (39 words x 5 variants) | filtered 404 | matches: {len(results)}")
-print("# status | size | words | lines | url | redirect")
-for r in sorted(results, key=lambda x: (x["status"], x["url"])):
-    print(
-        f"{r['status']} | {r['length']} | {r['words']} | {r['lines']} | "
-        f"{r['url']} | {r.get('redirectlocation', '')}"
-    )
+url_w = max(len(r["url"]) for r in rows)
+redir_w = max([len(r.get("redirectlocation", "")) for r in rows] + [len("redirect")])
+
+print(f"{'status':<6} {'size':>6} {'words':>6} {'lines':>6}  {'url':<{url_w}}  redirect")
+for r in rows:
+    redirect = r.get("redirectlocation", "")
+    line = (
+        f"{r['status']:<6} {r['length']:>6} {r['words']:>6} {r['lines']:>6}  "
+        f"{r['url']:<{url_w}}  {redirect}"
+    ).rstrip()
+    print(line)
+
 print()
-print("# status counts:", dict(sorted(Counter(r["status"] for r in results).items())))
-print("# all other 174 requests returned 404 and were filtered; no .env/.git/backup/archive hits")
+print(f"{len(rows)} matches of 195 requests (39 words x 5 variants), 174 x 404 filtered")
+print("status counts:", dict(sorted(Counter(r["status"] for r in results).items())))
