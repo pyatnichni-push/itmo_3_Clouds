@@ -1,7 +1,7 @@
-# lab2_star — evidence: устойчивый compose-стек и эксперименты с лимитами
+# Лабораторная №2 со звёздочкой. Логи и замеры
 
-Дата экспериментов: 2026-12-24 (UTC+3). Docker 29.4.2, Docker Compose 5.1.2, Linux, 8 CPU, cgroup v2.
-Compose-проект: `lab2_star`, порт фронтенда: `18085`. Исходники `lab2/` не изменялись.
+Прогоны сделали 24 декабря 2026 (UTC+3) на Linux с 8 CPU и cgroup v2. Версии Docker и Compose - 29.4.2 и 5.1.2.
+Проект `lab2_star`, порт фронтенда `18085`. Исходники `lab2/` не меняли.
 
 ## Архитектура
 
@@ -18,27 +18,27 @@ client --> frontend (nginx:alpine, 18085:80) --frontend_net--> backend (Flask, p
 - `restart: unless-stopped` у всех трёх сервисов.
 - Именованный том `pgdata`, раздельные сети `frontend_net` / `backend_net` — как в lab2.
 
-## Что изменено относительно lab2
+## Что поменяли в стеке
 
 | Файл | Изменение |
 |---|---|
-| `lab2_star/app.py` | перенесён из `lab2/app.py`, добавлены: настройки БД из env; `get_db_connection()` с retry/backoff (env `DB_RETRY_ATTEMPTS=10`, `DB_RETRY_DELAY=0.5`, `DB_CONNECT_TIMEOUT=2`, итого ~4.5–5 с ожидания на запрос); `/api/health` с `SELECT 1` → 200 `{"status":"ok","database":"up"}` или 503 JSON; обработка `psycopg2.Error` в `/api/notes` → 503 JSON `{"status":"error","error":"database unavailable","detail":"..."}` (без traceback); валидация POST (`{"text": "..."}` → иначе 400); 500 → JSON. `GET/POST /api/notes` сохранены. |
+| `lab2_star/app.py` | Настройки БД из env. `get_db_connection()` делает до 10 попыток (`DB_RETRY_ATTEMPTS`) с паузой 0,5 с (`DB_RETRY_DELAY`) и таймаутом подключения 2 с (`DB_CONNECT_TIMEOUT`). `/api/health` выполняет `SELECT 1` и возвращает 200 `{"status":"ok","database":"up"}` или 503 с JSON. `psycopg2.Error` в `/api/notes` тоже даёт 503 с JSON `{"status":"error","error":"database unavailable","detail":"..."}`. Если в JSON-объекте POST нет непустой строки `text`, ответ будет 400. Для 500 тоже есть JSON-ответ. |
 | `lab2_star/index.html` | без изменений из lab2. |
-| `lab2_star/nginx_docker.conf` | из lab2 + `client_max_body_size 16m;` (для нагрузочного теста с крупными POST-заметками; дефолт nginx 1m резал 2MB запросы 413). |
+| `lab2_star/nginx_docker.conf` | Добавили `client_max_body_size 16m;` для крупных POST. При стандартном лимите 1 МБ Nginx возвращал 413 на запросы размером около 2 МБ. |
 | `lab2_star/requirements.txt` | без изменений (`flask`, `psycopg2-binary==2.9.12`). |
 | `lab2_star/.dockerignore` | без изменений из lab2. |
-| `lab2_star/Dockerfile` | из lab2; HEALTHCHECK переведён на `/api/health` (interval 10s, timeout 10s, start-period 10s, retries 5). |
-| `lab2_star/docker-compose.yml` | новый: healthcheck у db/backend/frontend, `depends_on: condition: service_healthy`, `restart: unless-stopped`, том/сети как в lab2, порт `18085:80`, стабильные лимиты (`cpus`, `mem_limit`, `memswap_limit`). Compose реально применяет их: `docker inspect` → `NanoCpus`, `Memory`, `MemorySwap`; внутри cgroup `cpu.max` и `memory.max` (см. скрины 01 и 07). |
-| `lab2_star/docker-compose.tight.yml` | оверрайд с тесными лимитами для эксперимента: backend `0.05 CPU / 48m`, db `0.1 CPU / 96m`, frontend `0.05 CPU / 24m`. Базовый compose остаётся со стабильными значениями. |
-| `lab2_star/scripts/heal_check.sh` | цикл curl к `/api/health` и `/api/notes` с кодами и задержками, итоговая сводка ok/fail. Args: `BASE DURATION INTERVAL`. При transport error печатает один `000` (исправлено: `curl ... -w '%{http_code}' \|\| true`, затем проверка на пустоту; проверка — `raw/19_heal_check_fixed_000.txt`, живой прогон — `raw/19_heal_check_fixed_live.txt`). |
-| `lab2_star/scripts/heal_experiment.sh` | оркестрация эксперимента: heal_check в фоне → через N сек `docker exec -u postgres lab2_star-db-1 pg_ctl -D /var/lib/postgresql/data -m immediate stop` (имитация падения postgres внутри контейнера) → снимки `docker compose ps`/`docker inspect`/логов. |
-| `lab2_star/scripts/load_test.py` | нагрузочный тест только на стандартной библиотеке: `--url`, `-n`, `-c`, `--method GET|POST`, `--text-size`, `--timeout`; вывод — распределение статусов, transport errors, avg/p50/p95/p99/max задержки, RPS. |
+| `lab2_star/Dockerfile` | В Dockerfile из lab2 поменяли HEALTHCHECK на `/api/health` (interval 10s, timeout 10s, start-period 10s, retries 5). |
+| `lab2_star/docker-compose.yml` | Healthcheck у всех трёх сервисов, `depends_on` с `condition: service_healthy`, `restart: unless-stopped`, том и сети из lab2, порт `18085:80`. Лимиты `cpus`, `mem_limit`, `memswap_limit` сверили через `NanoCpus`, `Memory`, `MemorySwap` в `docker inspect` и `cpu.max`, `memory.max` в cgroup (скриншоты 01 и 07). |
+| `lab2_star/docker-compose.tight.yml` | Отдельный файл для прогона с низкими лимитами. Backend `0.05 CPU / 48m`, db `0.1 CPU / 96m`, frontend `0.05 CPU / 24m`. |
+| `lab2_star/scripts/heal_check.sh` | Принимает `BASE DURATION INTERVAL`, пишет коды и задержки для `/api/health` и `/api/notes`, в конце считает ok/fail. При ошибке соединения выводит `000` (`curl ... -w '%{http_code}' \|\| true` и подстановка при пустом выводе). В `raw/19_heal_check_fixed_000.txt` по три `000` на эндпоинт, в `raw/19_heal_check_fixed_live.txt` по шесть ответов 200. |
+| `lab2_star/scripts/heal_experiment.sh` | Запускает `heal_check.sh` в фоне, через заданную паузу останавливает PostgreSQL командой `docker exec -u postgres lab2_star-db-1 pg_ctl -D /var/lib/postgresql/data -m immediate stop`, записывает вывод `docker compose ps`, `docker inspect` и логи базы. |
+| `lab2_star/scripts/load_test.py` | Нагрузочный тест на стандартной библиотеке. Аргументы `--url`, `-n`, `-c`, `--method GET\|POST`, `--text-size`, `--timeout`. Показывает число ответов по статусам, ошибки соединения, avg/p50/p95/p99/max задержки и RPS. |
 | `lab2_star/scripts/cgroup_stats.sh` | по контейнерам lab2_star печатает `docker inspect` (RestartCount, OOMKilled, NanoCpus, Memory, MemorySwap), cgroup v2 `cpu.max`, `cpu.stat` (`nr_periods`, `nr_throttled`, `throttled_usec`), `memory.max/current/peak/events` и `docker stats --no-stream`. |
-| `lab2_star/scripts/render_png.py` | собирает PNG-скриншоты из реальных логов `raw/*.txt` в виде фрагментов терминальной сессии (Pillow, Liberation Mono, приглашение shell с командой и реальный вывод; служебные метки `--- sample N ---` и поясняющие заголовки в кадр не попадают). |
+| `lab2_star/scripts/render_png.py` | Делает PNG из `raw/*.txt` с командой и её выводом (Pillow, Liberation Mono). Служебные метки `--- sample N ---` и заголовки в картинки не входят. |
 | `lab2_star/raw/` | сырые выводы всех команд (см. ниже). |
 | `lab2_star/screenshots/` | PNG-скриншоты, собранные из `raw/` скриптом `scripts/render_png.py` (см. ниже). |
 
-## Ключевые команды
+## Команды из прогонов
 
 ```bash
 cd lab2_star
@@ -81,22 +81,22 @@ python3 scripts/render_png.py
 
 ## Самовосстановление
 
-- Попытка №1 (`raw/05_heal_*`): `docker kill lab2_star-db-1` на Docker 29 **не** привёл к рестарту — контейнер остался `exited`, `RestartCount=0`, `ExitCode=137` (Docker считает `docker kill` ручной остановкой, restart policy не срабатывает). Поэтому использована разрешённая альтернатива — остановка postgres изнутри контейнера.
-- Основной прогон (`raw/final_heal_*`): при работающем `heal_check.sh` (30 с, интервал 0.5 с) в 22:52:22 выполнено
+- Сначала выполнили `docker kill lab2_star-db-1` на Docker 29 (`raw/05_heal_*`). Контейнер остался в `exited` с `RestartCount=0` и `ExitCode=137`. В основном прогоне остановили сам PostgreSQL внутри контейнера.
+- В основном прогоне (`raw/final_heal_*`) запустили `heal_check.sh` на 30 с с интервалом 0,5 с. В 22:52:22 (UTC+3) остановили базу командой
   `docker exec -u postgres lab2_star-db-1 pg_ctl -D /var/lib/postgresql/data -m immediate stop` (`kill_exit=137`).
   - Через 2 с: `docker compose ps` → `lab2_star-db-1 Up 1 second (health: starting)`, `docker inspect` → `RestartCount=1`, `Status=running`, `ExitCode=0`, `OOMKilled=false`, `StartedAt=19:52:22.35Z`.
   - Логи postgres (`raw/final_heal_db_logs.txt`): `received immediate shutdown request` 19:52:22.158 UTC, `database system is shut down` 19:52:22.166 UTC → рестарт контейнера: `starting PostgreSQL` 19:52:22.557 UTC → `database system was not properly shut down; automatic recovery in progress` 19:52:22.601 UTC → `redo done` 19:52:22.605 UTC → `database system is ready to accept connections` 19:52:22.650 UTC. То есть от shutdown до готовности **0.484 с** (22.166 → 22.650); от старта процесса postgres после рестарта контейнера до готовности — 0.093 с (22.557 → 22.650).
-  - `heal_check`: `health: ok=55 fail=0`, `notes: ok=55 fail=0`; задержки 15–23 мс на всём интервале, кроме единичного всплеска **530 мс** на `/api/health` в строке 11 (22:52:23) — это окно рестарта БД, которое поглотил retry/backoff 10×0.5 с; кратковременных ошибок в этом прогоне не было.
+  - `heal_check` записал `health: ok=55 fail=0` и `notes: ok=55 fail=0`. Обычно запросы занимали 15–23 мс. Во время перезапуска запрос к `/api/health` в строке 11 (22:52:23) занял **530 мс** и вернул 200.
   - Сохранность данных после краша/рестарта БД (`raw/final_notes_check_summary.txt`, отдельный контрольный прогон: `docker compose -p lab2_star up -d --wait` → curl → `down`): `GET /api/notes` → HTTP `200`, `notes_total=1631`, `oldest={"id": 1, "text": "hello stable"}`, `contains_first_note=True`; `/api/health` → 200 `{"database":"up","status":"ok"}`.
-- Отдельная проверка ветки 503 (`raw/18_503_check.txt`): ручной `docker stop lab2_star-db-1` → `/api/health` и `/api/notes` вернули `503 SERVICE UNAVAILABLE` с JSON `{"detail":"OperationalError","error":"database unavailable","status":"error"}` через 4.52 с (10 попыток переподключения), без traceback; после `docker start` → `/api/health` 200.
+- Остановили базу вручную через `docker stop lab2_star-db-1` (`raw/18_503_check.txt`). Каждый из двух запросов, к `/api/health` и `/api/notes`, вернул `503 SERVICE UNAVAILABLE` через 4,52 с с JSON `{"detail":"OperationalError","error":"database unavailable","status":"error"}`. После `docker start` запрос к `/api/health` вернул 200.
 
-## Нагрузка и метрики: тесные vs стабильные
+## Нагрузка при разных лимитах
 
-### Тесные лимиты (`docker-compose.tight.yml`)
+### Низкие лимиты (`docker-compose.tight.yml`)
 
-Лимиты: backend `0.05 CPU / 48m / swap 48m`, db `0.1 CPU / 96m`, frontend `0.05 CPU / 24m`.
+Лимиты CPU и памяти - 0.05 / 48m у backend, 0.1 / 96m у db и 0.05 / 24m у frontend. `memswap_limit` равен `mem_limit` у всех трёх сервисов.
 
-**Попытка с памятью 32m (backend).** 32m не стартует: `up -d` упал с `dependency failed to start: container lab2_star-backend-1 is unhealthy`; `docker inspect` → `RestartCount=3` (на момент снимка; в `raw/08_tight_inspect_initial.txt` — `RestartCount=2`), healthcheck log — три запуска с `ExitCode=137`; frontend остался в статусе `created` (не запущен) (`raw/08_tight_ps_initial.txt`, `raw/08_tight_inspect_initial.txt`, `raw/08_tight_backend_32m_failed_inspect.txt`). Поэтому минимальный стартующий для тесного теста — **48m**.
+**Backend с лимитом 32m.** `up -d` завершился с `dependency failed to start: container lab2_star-backend-1 is unhealthy`. На двух снимках `RestartCount` равен 2 и 3. В логе healthcheck три запуска с `ExitCode=137`. Frontend остался в статусе `created` (`raw/08_tight_ps_initial.txt`, `raw/08_tight_inspect_initial.txt`, `raw/08_tight_backend_32m_failed_inspect.txt`). Для нагрузки взяли 48m.
 
 **GET /api/notes, n=100, c=10** (`raw/09_*`):
 
@@ -112,12 +112,12 @@ HTTP: `200=100`, transport errors 0, elapsed 16.86 s, **RPS 5.9**, avg 1630.3 ms
 
 **OOM / перезапуск.** POST `/api/notes` с телом 2 MB, n=16, c=8 (`raw/11_*`):
 `502=16`, transport errors 0, elapsed 3.83 s, RPS 4.2, avg 1627.8 ms, p95 2162.1 ms; `RestartCount` backend 0 → **1** (авто-рестарт). `docker stats` во время прогона: backend `40MiB / 48MiB` (`raw/11_tight_oom_watch.txt`), `memory.peak` нового запуска после рестарта 49 512 448 B (47.2 MiB, `raw/11_cgroup_tight_oom_after.txt`).
-Повтор n=8, c=8 с записью `docker events` (`raw/12_*`): `502=8`, `RestartCount` 1 → **2**; события (`raw/12_events_tight_oom.txt`): `oom` (epoch 1798141558) → `exec_die` → `die` → `start` (1798141559) → `healthcheck exec` (1798141564, `exec_die` 1798141574) → `kill` (1798141584) → повторный healthcheck `exec_die` (1798141590) → **`health_status: healthy` в 1798141590, т.е. через 32 с после `oom`**. Отдельный `curl /api/health` после восстановления давал 200 в терминале, но в raw этот ручной вызов без timestamp не сохранён — опираемся на событие `health_status: healthy` из `raw/12_events_tight_oom.txt`.
-Примечание: `docker inspect .State.OOMKilled=false/ExitCode=0` после авто-рестарта — это состояние уже нового запуска контейнера; факт OOM подтверждают событие `docker events: oom` и рост `RestartCount`.
+В повторе с n=8, c=8 получили `502=8`, а `RestartCount` вырос с 1 до **2** (`raw/12_*`). В `raw/12_events_tight_oom.txt` записаны `oom` (1798141558), `exec_die`, `die`, `start` (1798141559), первый healthcheck (1798141564, `exec_die` 1798141574) и `kill` с повторным healthcheck (1798141584, `exec_die` 1798141590). Событие **`health_status: healthy` в 1798141590** даёт **32 с от OOM до статуса `healthy`**. Отдельный ручной ответ 200 от `/api/health` после восстановления в логах не сохранился.
+После рестарта `docker inspect` показывает `OOMKilled=false` и `ExitCode=0` для нового запуска. В этом прогоне OOM виден в `docker events`, а рестарт - по росту `RestartCount`.
 
-Дополнительно: POST с короткими заметками (n=30, c=30, `raw/10_*`) прошёл `201=30`, OOM не случился; память — основной ограничитель, а CPU-лимит — основной источник задержек.
+При тех же лимитах POST с короткими заметками (n=30, c=30, `raw/10_*`) дал `201=30` без OOM.
 
-### Подбор стабильных лимитов (лестница CPU)
+### Как подбирали лимиты CPU и памяти
 
 Худшие пики памяти по всем стабильным прогонам: backend 54 583 296 B (52.1 MiB, `raw/final_cgroup_after.txt`), db 53 207 040 B (50.7 MiB, `raw/07_cgroup_stable_after_get.txt`), frontend 21 393 408 B (20.4 MiB, `raw/14_cgroup_stable_after_post.txt`; в финальном прогоне 14 671 872 B = 14.0 MiB). Лимиты 128m / 256m / 64m дают запас от худших пиков **×2.46 / ×5.04 / ×3.14** (для postgres 256m оставлено ещё и из-за `shared_buffers=128MB` по умолчанию).
 
@@ -130,8 +130,8 @@ HTTP: `200=100`, transport errors 0, elapsed 16.86 s, **RPS 5.9**, avg 1630.3 ms
 | 5 | 4.0 | 4.0 | 0 / 0 | 0 / 0 | 265.5 rps, avg 73.7, p95 94.5 | 322.5 rps, avg 30.3, p95 39.5 | `raw/17_*` |
 | **финал** | **4.0** | **4.0** | **0 / 0** | **0 / 0** | **242.4 rps, avg 79.7, p95 102.7** | **334.2 rps, avg 29.1, p95 39.4** | `raw/final_*` |
 
-При 1 CPU backend/db упирались в квоту: в прогоне 1 `docker stats` (sample 1, `raw/07_stats_stable_get.txt`) показал backend 91.56% и db 95.80% (≈0.92 и 0.96 CPU); в финальном прогоне (`raw/final_stats_get.txt`, sample 1) — backend 87.29% и db 64.60% (0.87 и 0.65 CPU). Burst-троттлинг сохранялся вплоть до 2 CPU; 4 CPU на backend и db дают нулевой троттлинг.
-Frontend на 0.5 CPU: в финальном прогоне и большинстве стабильных прогонов `nr_throttled=0`; в прогоне 2 (backend 1.5 / db 2.0) после POST-нагрузки зафиксированы единичные 2 срабатывания — `nr_throttled 2`, `throttled_usec 19771` (≈19.8 мс), `raw/14_cgroup_stable_after_post.txt`. Пик CPU frontend по `docker stats` в стабильных прогонах ~8%.
+При квоте 1 CPU `docker stats` показал 91.56% у backend и 95.80% у db (≈0.92 и 0.96 CPU, первый замер в `raw/07_stats_stable_get.txt`). В финальном прогоне первый замер дал 87.29% и 64.60% (0.87 и 0.65 CPU, `raw/final_stats_get.txt`). При квотах до 2 CPU включительно в замерах оставался троттлинг. При 4 CPU у backend и db в двух прогонах счётчики троттлинга были на нуле.
+У frontend с квотой 0.5 CPU в финальном и большинстве стабильных прогонов `nr_throttled=0`. В прогоне 2 после POST было два срабатывания на 19,8 мс суммарно (`nr_throttled 2`, `throttled_usec 19771`, `raw/14_cgroup_stable_after_post.txt`). Пик в `docker stats` в стабильных прогонах - около 8%.
 
 ### Финальные стабильные лимиты (`docker-compose.yml`)
 
@@ -147,26 +147,18 @@ Frontend на 0.5 CPU: в финальном прогоне и большинс�
 - `docker compose ps`: все три `healthy`, порт `0.0.0.0:18085->80/tcp`; `/api/health` 200, `/` 200.
 - `docker inspect`: `OOMKilled=false`, `RestartCount=0`, `NanoCpus` = 4e9 / 4e9 / 5e8, `Memory` = 128MiB / 256MiB / 64MiB (как в compose).
 
-## Что именно сломалось на тесных лимитах
+## Условия замеров
 
-1. **32 MiB на backend** — контейнер не жизнеспособен: `up --wait` падает с `unhealthy`, `RestartCount` 2→3, healthcheck log — три запуска с `ExitCode=137`; frontend остался в статусе `created` (`raw/08_tight_*`). Минимальный стартующий — 48m.
-2. **0.05 CPU** — throughput упал с ~242 до 5.9 RPS (в ~40 раз), avg latency 1.63 c, p95 2.7 c; `nr_throttled` backend 308 → 737 (+429), `throttled_usec` 43.9 c → 151.7 c; троттлились все три сервиса (db +90 событий, frontend +100).
-3. **48 MiB + крупные POST (2 MB, c=8)** — `memory.max` исчерпан: событие `docker events: oom`, все 16/8 запросов получили 502 от nginx, backend перезапущен restart-политикой (`RestartCount` 0→1→2), по событиям контейнер снова `health_status: healthy` через 32 с после OOM (`raw/12_events_tight_oom.txt`: `oom` 1798141558 → `health_status: healthy` 1798141590). На 48m при коротких заметках и c≤30 OOM не наступал — сработал именно пик на больших телах/параллельных соединениях.
-4. На стабильных лимитах (финальный прогон): 500 запросов всех 2xx, `nr_throttled=0`, `oom_kill=0`, `RestartCount=0`, память с запасом ≥2.46× от худшего пика.
-
-## Риски / оговорки
-
-- Лимиты CPU 4.0 у backend и db — это запас на burst-троттлинг (host 8 CPU, суммарно 8.5 CPU квоты; одновременно все сервисы в пик не упираются). Если нужна более экономная конфигурация — 1.5/2.0 дают те же ответы 2xx, но с единичным троттлингом (таблица выше).
-- `memswap_limit == mem_limit` отключает swap для контейнеров — при реальном переполнении будет OOM, а не деградация через swap (осознанный выбор для предсказуемости).
-- Backend запускается встроенным dev-сервером Flask (`threaded=True`), как в lab2; для прод-нагрузок лучше gunicorn (вне рамок лабы).
-- `docker kill` на Docker 29 не проверяет restart policy (считается ручной остановкой); для демонстрации самовосстановления использован краш postgres изнутри контейнера.
-- В `app.py` retry/backoff добавляет до ~4.5–5 с к запросу при полностью лежащей БД (подтверждено таймингом 503); это плата за переживание коротких рестартов.
+- На хосте 8 CPU, сумма квот в финальной конфигурации - 8,5 CPU. Квоты 4 CPU у backend и db оставили с запасом на короткие пики. При 1.5 / 2.0 CPU ответы тоже были 2xx, при этом cgroup зафиксировал троттлинг.
+- `memswap_limit == mem_limit` отключает swap для контейнеров.
+- Backend работает на встроенном сервере Flask с `threaded=True`, как в lab2.
+- Десять попыток подключения дают 4,5 с пауз между ними. При остановленной базе ответ 503 занимал 4,52 с. Время самих попыток зависит от подключения.
 
 ## Файлы
 
 - `lab2_star/app.py`, `index.html`, `nginx_docker.conf`, `requirements.txt`, `.dockerignore`, `Dockerfile`, `docker-compose.yml`, `docker-compose.tight.yml`, `evidence.md`
 - `lab2_star/scripts/`: `heal_check.sh`, `heal_experiment.sh`, `load_test.py`, `cgroup_stats.sh`, `render_png.py`
-- `lab2_star/raw/`: все сырые выводы (`final_*` — финальные прогоны, `07_*`–`17_*` — лестница лимитов, `08_*`–`12_*` — тесные лимиты/OOM, `05/06` — первая попытка с `docker kill` и прогон на промежуточной конфигурации, `18_503_check.txt` — 503-ветка, `final_notes_check.txt`/`final_notes_check_summary.txt` — контрольный `GET /api/notes` и `/api/health` после ревью-правок, `19_heal_check_fixed_000.txt`/`19_heal_check_fixed_live.txt` — проверка исправленного `heal_check.sh`)
+- `lab2_star/raw/` - выводы команд. `final_*` - финальные прогоны, `07_*` и `14_*`–`17_*` - подбор квот, `08_*`–`12_*` - низкие лимиты и OOM, `05/06` - первая попытка с `docker kill` и промежуточный прогон, `18_503_check.txt` - ответы 503, `final_notes_check.txt` и `final_notes_check_summary.txt` - контроль заметок и состояния базы, `19_heal_check_fixed_000.txt` и `19_heal_check_fixed_live.txt` - проверка `heal_check.sh`.
 - `lab2_star/screenshots/`:
   - `01_compose_config.png` ← `raw/final_compose_config.txt`
   - `02_compose_up_ps_inspect.png` ← `raw/final_clean_up.txt` + `raw/final_clean_ps.txt` + `raw/final_clean_inspect.txt`
@@ -182,4 +174,4 @@ Frontend на 0.5 CPU: в финальном прогоне и большинс�
 
 ## Финальное состояние стека
 
-На момент финальных замеров стек был запущен с базовым `docker-compose.yml` (стабильные лимиты): `docker compose -p lab2_star ps` — db/backend/frontend `Up ... (healthy)`, порт `18085`, `RestartCount=0` у всех (`raw/final_clean_*`). После ревью-правок стек поднимался для контрольного `curl /api/notes` и короткого прогона `heal_check.sh` (`raw/final_notes_check_summary.txt`, `raw/19_heal_check_fixed_live.txt`) и затем остановлен командой `docker compose -p lab2_star down` (том `lab2_star_pgdata` сохранён). Поднять заново: `docker compose -p lab2_star up -d --wait` из каталога `lab2_star`.
+На финальных лимитах все три сервиса были `healthy`, порт фронтенда - `18085`, `RestartCount=0` у всех (`raw/final_clean_*`). После контрольного запроса к `/api/notes` и короткого прогона `heal_check.sh` (`raw/final_notes_check_summary.txt`, `raw/19_heal_check_fixed_live.txt`) стек остановили через `docker compose -p lab2_star down`. Том `lab2_star_pgdata` сохранили. Для запуска из каталога `lab2_star` используется `docker compose -p lab2_star up -d --wait`.
